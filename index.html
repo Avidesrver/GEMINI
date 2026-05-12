@@ -1,1486 +1,1524 @@
-Gemini
-Conversa com o Gemini
-faça o mapeamento destas colunas:
-
-Item Pai Item Descrição Cód. Fornc Descrição Fornc Emb Unid Qtd Uso Ult. Compra Estoque Estoque Bloqueado Estoque PCP Status Grupo Desc Prod Rot Qtde itens Altern* Qtde Comprada Qtde 1ª entrega Dt 1ª entrega Qtde 2ª entrega Dt 2ª entrega Qtde 3ª entrega Dt 3ª entrega Qtde em pedido Prazo de entrega Plano mês0 Explosão mês0 Saldo mês0 Qtde itens ok Mês0
-
-Para realizar o mapeamento dessas colunas de forma eficiente, agrupei os dados por natureza da informação. Isso ajuda a entender o fluxo do processo, que parece ser um relatório de Planejamento e Controle de Produção (PCP) ou de Suprimentos/Compras.
-
-Aqui está a sugestão de mapeamento:
-
-1. Estrutura de Produto (BOM - Bill of Materials)
-Identifica a hierarquia e a relação entre os itens.
-
-Item Pai: O produto acabado ou subconjunto superior.
-
-Item: O código do componente ou matéria-prima.
-
-Descrição: Nome/especificação técnica do item.
-
-Qtd Uso: Quantidade necessária do item para compor uma unidade do Item Pai.
-
-Altern:* Indica se o item possui um substituto (item alternativo).
-
-2. Dados do Fornecedor e Produto
-Informações cadastrais e de mercado.
-
-Cód. Fornc: Código identificador do fornecedor.
-
-Descrição Fornc: Nome ou razão social do fornecedor.
-
-Emb: Tipo de embalagem (Ex: Caixa, Pallet).
-
-Unid: Unidade de medida (Ex: KG, UN, PC).
-
-Grupo: Categoria/Família do produto.
-
-Desc Prod: Descrição detalhada ou comercial do produto.
-
-3. Gestão de Estoque
-Reflete a disponibilidade física e lógica dos materiais.
-
-Estoque: Saldo total físico em armazém.
-
-Estoque Bloqueado: Itens retidos (qualidade, avaria ou reserva específica).
-
-Estoque PCP: Saldo disponível especificamente para a ordem de produção.
-
-Status: Situação atual (Ex: Ativo, Obsoleto, Em falta).
-
-Ult. Compra: Data ou valor da última transação de entrada.
-
-4. Fluxo de Compras e Entradas
-Acompanhamento de pedidos e cronograma logístico.
-
-Qtde Comprada: Volume total solicitado ao fornecedor.
-
-Qtde em pedido: Saldo que ainda falta ser entregue de pedidos abertos.
-
-Prazo de entrega: Lead time acordado com o fornecedor.
-
-Escalonamento de Entregas:
-
-Qtde/Dt 1ª entrega: Quantidade e data da primeira remessa.
-
-Qtde/Dt 2ª entrega: Quantidade e data da segunda remessa.
-
-Qtde/Dt 3ª entrega: Quantidade e data da terceira remessa.
-
-5. Planejamento e Necessidade (Mês Corrente)
-Cálculos de explosão de demanda e saldo projetado.
-
-Plano mês0: Previsão de demanda ou produção para o mês atual.
-
-Explosão mês0: Cálculo da necessidade bruta de componentes baseada no plano.
-
-Saldo mês0: Projeção de quanto restará (ou faltará) ao final do período.
-
-Qtde itens ok Mês0: Quantidade de itens que já estão garantidos para atender o plano.
-
-Rot: Roteiro de produção ou indicador de rotatividade (giro).
-
-Qtde itens: Quantidade total de itens envolvidos na estrutura.
-
-Dica de Especialista: Se você estiver importando isso para um sistema (como SAP, Protheus ou Excel Power Query), certifique-se de que as colunas de Data (Dt) e Quantidade (Qtd) estejam formatadas corretamente para evitar erros de cálculo na "Explosão mês0".
-
-Precisa de ajuda para criar alguma fórmula específica baseada nessas colunas ou quer saber como calcular o "Saldo mês0"?
-
-escreva de forma corrida assim por exemplo.
-
-
-
-a coluna A é o item pai
-
-a coluna B é o item de compra
-
-a coluna C é a descrição
-
-Aqui está o mapeamento das colunas escrito de forma corrida, seguindo a lógica de um fluxo de dados de planejamento e suprimentos:
-
-A coluna Item Pai indica o produto final ou conjunto superior, enquanto a coluna Item refere-se ao componente específico da estrutura. A coluna Descrição traz o nome técnico do item, seguida pela coluna Cód. Fornc, que identifica o fornecedor no sistema, e a coluna Descrição Fornc, que detalha o nome desse parceiro comercial. A coluna Emb define o tipo de embalagem, a coluna Unid mostra a unidade de medida e a coluna Qtd Uso informa quanto desse item é necessário para fabricar o pai.
-
-A coluna Ult. Compra registra a data do último suprimento, a coluna Estoque apresenta o saldo físico total e a coluna Estoque Bloqueado indica as quantidades que não podem ser usadas de imediato. A coluna Estoque PCP mostra o que está disponível para produção, a coluna Status define a situação do material e a coluna Grupo organiza os itens por categoria. A coluna Desc Prod traz a descrição comercial, a coluna Rot indica o roteiro ou rota logística e a coluna Qtde itens totaliza o volume necessário.
-
-A coluna Altern* aponta itens substitutos, a coluna Qtde Comprada mostra o volume total do pedido e a coluna Qtde em pedido o que ainda resta receber. As colunas Qtde 1ª entrega e Dt 1ª entrega (e suas respectivas sucessoras para 2ª e 3ª entregas) detalham o cronograma de recebimento fracionado. A coluna Prazo de entrega indica o lead time do fornecedor, a coluna Plano mês0 reflete a meta de produção do mês, a coluna Explosão mês0 calcula a necessidade bruta de materiais, a coluna Saldo mês0 projeta o estoque final do período e, por fim, a coluna Qtde itens ok Mês0 valida o que já está garantido para o plano atual.
-
-nao de forma corrida, mas uma coluna por linha:
-
-a coluna A é o item pai
-
-a coluna B é o item de compra
-
-a coluna C é a descrição
-
-Com certeza. Aqui está o mapeamento detalhado, listando cada coluna em uma nova linha:
-
-A coluna A é o Item Pai
-A coluna B é o Item
-A coluna C é a Descrição
-A coluna D é o Cód. Fornc
-A coluna E é a Descrição Fornc
-A coluna F é a Emb
-A coluna G é a Unid
-A coluna H é o Qtd Uso
-A coluna I é a Ult. Compra
-A coluna J é o Estoque
-A coluna K é o Estoque Bloqueado
-A coluna L é o Estoque PCP
-A coluna M é o Status
-A coluna N é o Grupo
-A coluna O é a Desc Prod
-A coluna P é o Rot
-A coluna Q é a Qtde itens
-A coluna R é o Altern*
-A coluna S é a Qtde Comprada
-A coluna T é a Qtde 1ª entrega
-A coluna U é a Dt 1ª entrega
-A coluna V é a Qtde 2ª entrega
-A coluna W é a Dt 2ª entrega
-A coluna X é a Qtde 3ª entrega
-A coluna Y é a Dt 3ª entrega
-A coluna Z é a Qtde em pedido
-A coluna AA é o Prazo de entrega
-A coluna AB é o Plano mês0
-A coluna AC é a Explosão mês0
-A coluna AD é o Saldo mês0
-A coluna AE é a Qtde itens ok Mês0
-
-Show:
-
-
-
-Item PaiItemDescriçãoCód. ForncDescrição ForncEmbUnidQtd UsoUlt. CompraEstoqueEstoque BloqueadoEstoque PCPStatusGrupoDesc ProdRotQtde itensAltern*Qtde CompradaQtde 1ª entregaDt 1ª entregaQtde 2ª entregaDt 2ª entregaQtde 3ª entregaDt 3ª entregaQtde em pedidoPrazo de entregaPlano mês0Explosão mês0Saldo mês0Qtde itens ok Mês0Status materiais por material mês0Saldo2Qtde itens ok2Status materiais por material2Status materiais por produtoDisp. Mês0Status ComprasPrazo entrega acessórioConsumo Mês0Plano mês1Explosão mês1Saldo mês1Qtde itens ok Mês1Status materiais por material mês1Status materiais por produto mês1Saldo3Disp. Mês1Status Compras Mês1
-
-Aqui está a continuação do mapeamento para todas as colunas enviadas, mantendo o formato de uma por linha:
-
-A coluna A é o Item Pai
-A coluna B é o Item
-A coluna C é a Descrição
-A coluna D é o Cód. Fornc
-A coluna E é a Descrição Fornc
-A coluna F é a Emb
-A coluna G é a Unid
-A coluna H é o Qtd Uso
-A coluna I é a Ult. Compra
-A coluna J é o Estoque
-A coluna K é o Estoque Bloqueado
-A coluna L é o Estoque PCP
-A coluna M é o Status
-A coluna N é o Grupo
-A coluna O é a Desc Prod
-A coluna P é o Rot
-A coluna Q é a Qtde itens
-A coluna R é o Altern*
-A coluna S é a Qtde Comprada
-A coluna T é a Qtde 1ª entrega
-A coluna U é a Dt 1ª entrega
-A coluna V é a Qtde 2ª entrega
-A coluna W é a Dt 2ª entrega
-A coluna X é a Qtde 3ª entrega
-A coluna Y é a Dt 3ª entrega
-A coluna Z é a Qtde em pedido
-A coluna AA é o Prazo de entrega
-A coluna AB é o Plano mês0
-A coluna AC é a Explosão mês0
-A coluna AD é o Saldo mês0
-A coluna AE é o Qtde itens ok Mês0
-A coluna AF é o Status materiais por material mês0
-A coluna AG é o Saldo2
-A coluna AH é o Qtde itens ok2
-A coluna AI é o Status materiais por material2
-A coluna AJ é o Status materiais por produto
-A coluna AK é o Disp. Mês0
-A coluna AL é o Status Compras
-A coluna AM é o Prazo entrega acessório
-A coluna AN é o Consumo Mês0
-A coluna AO é o Plano mês1
-A coluna AP é o Explosão mês1
-A coluna AQ é o Saldo mês1
-A coluna AR é o Qtde itens ok Mês1
-A coluna AS é o Status materiais por material mês1
-A coluna AT é o Status materiais por produto mês1
-A coluna AU é o Saldo3
-A coluna AV é o Disp. Mês1
-A coluna AW é o Status Compras Mês1
-
-preciso fazer um importrange dessa planilha:
-
-
-
-https://docs.google.com/spreadsheets/d/1XgIlFErNDo3LPFkLpx2CiirSeROpk16pWkqulpM6jGg/edit?gid=1006858250#gid=1006858250
-
-Para criar o IMPORTRANGE utilizando o mapeamento que acabamos de fazer, a fórmula dependerá de quais colunas você deseja puxar.
-
-Como a sua planilha vai da coluna A (Item Pai) até a coluna AW (Status Compras Mês1), aqui está o modelo da fórmula:
-
-1. Para importar todas as colunas (A até AW):
-Excel
-=IMPORTRANGE("1XgIlFErNDo3LPFkLpx2CiirSeROpk16pWkqulpM6jGg"; "NOME_DA_ABA!A:AW")
-2. Exemplo para importar apenas os dados principais (Item, Descrição e Estoque - Colunas A até J):
-Excel
-=IMPORTRANGE("1XgIlFErNDo3LPFkLpx2CiirSeROpk16pWkqulpM6jGg"; "NOME_DA_ABA!A:J")
-Passos importantes:
-Substitua NOME_DA_ABA: No lugar de NOME_DA_ABA, escreva exatamente o nome que aparece na guia na parte inferior da sua planilha (ex: Página1 ou Dados). Mantenha o ponto de exclamação ! após o nome.
-
-Permitir Acesso: Ao colar a fórmula pela primeira vez, a célula mostrará um erro #REF!. Clique nela e selecione o botão azul "Permitir Acesso" para que as planilhas se conectem.
-
-Ponto e vírgula: Dependendo da configuração do seu Google Sheets (Brasil), usa-se ; (ponto e vírgula) para separar os argumentos. Se der erro de fórmula, tente trocar por , (vírgula).
-
-Dica para o mapeamento:
-Se você precisar que os títulos das colunas (aquela lista que fizemos de A a AW) fiquem em uma linha fixa na planilha de destino para você se orientar, você pode copiar aquela lista e usar o "Colar Especial" -> "Transpor" para que eles virem cabeçalhos.
-
-show de bola, agora irei explicar algumas colunas.
-
-a coluna A é o item pai, é o sku que iremos produzir
-
-a coluna B é o item de compra, é o insumo que iremos comprar
-
-a coluna C é a descrição desse insumo, se é uma caixa ou um parafuso por exemplo.
-
-a coluna AF é o status de material considerando o que temos em estoque atual.
-
-a coluna Ai é o status do material considerando entrega
-
-a coluna AJ considera o item pai, por mais que eu tenha 9 insumos, se faltar 1 eu nao vou ter o item pai para entregar, então ele vai repetir "falta comprar" em todas as linhas desse item pais por mais que eu tenha outros insumos.
-
-a coluna AK é a disponibilidade de material, considerando o mês atual.
-
-a coluna AL é o meu indicador principal, vai informar o status compras
-
-a coluna AS é a mesma coisa da coluna AF considerando o mês1 (mês que vem) e ja fazendo o mrp do mês0.
-
-a coluna AT é a mesma coisa da coluna AI considerando o mês 1 (mes que vem) ja fazendo o mrp do mês0.
-
-
-
-
-
-o restante é autoexplicativo.
-
-Perfeito, agora a lógica do seu MRP (Material Requirement Planning) ficou clara. Você tem uma estrutura que não olha apenas o estoque isolado, mas a dependência do conjunto (o que é crucial para produção).
-
-Aqui está o resumo atualizado do seu mapeamento lógico para referência rápida:
-
-A (Item Pai): SKU do produto acabado (o objetivo da produção).
-
-B (Item): O SKU do insumo/matéria-prima.
-
-C (Descrição): Identificação do insumo (ex: parafuso, caixa).
-
-AF (Status Mat. Mês0): Visão real do que existe hoje fisicamente no estoque.
-
-AI (Status c/ Entrega): Visão futura de curto prazo (Estoque Atual + Pedidos de Compra que estão para chegar).
-
-AJ (Status por Produto): Lógica de Conjunto. Se um parafuso falta, o item pai inteiro está travado. É o "gargalo" da estrutura.
-
-AK (Disp. Mês0): O quanto você consegue atender do plano atual.
-
-AL (Indicador Principal): Seu farol de decisão para o setor de Compras.
-
-AS (Status Mat. Mês1): Projeção de estoque para o mês seguinte, já descontando o que será consumido no plano do mês 0.
-
-AT (Status Produto Mês1): Projeção da disponibilidade do item pai para o mês seguinte.
-
-Dica para o seu IMPORTRANGE:
-Como você tem muitas colunas e fórmulas que dependem umas das outras (especialmente essa lógica da coluna AJ que olha para o "Pai"), caso a planilha fique lenta por causa do volume de dados, você pode usar o QUERY junto com o IMPORTRANGE para filtrar apenas o que é "Falta Comprar" ou apenas um "Item Pai" específico.
-
-Exemplo de como filtrar apenas onde o Status Compras (Coluna AL) diz "Comprar":
-
-Excel
-=QUERY(IMPORTRANGE("1XgIlFErNDo3LPFkLpx2CiirSeROpk16pWkqulpM6jGg"; "NOME_DA_ABA!A:AW"); "select * where Col38 = 'Comprar'")
-(Nota: No QUERY, a coluna AL é a 38ª coluna, por isso Col38).
-
-Sua estrutura está muito bem montada para evitar o erro clássico de achar que tem material só porque o estoque de alguns itens está alto, ignorando o item que falta.
-
-Precisa de ajuda para montar alguma dessas fórmulas de validação (como a da coluna AJ) ou a importação já está rodando lisa?
-
-mande isso mas considerando a explicação que lhe dei:
-
-A coluna A é o Item Pai
-
-A coluna B é o Item
-
-A coluna C é a Descrição
-
-A coluna D é o Cód. Fornc
-
-A coluna E é a Descrição Fornc
-
-A coluna F é a Emb
-
-A coluna G é a Unid
-
-A coluna H é o Qtd Uso
-
-A coluna I é a Ult. Compra
-
-A coluna J é o Estoque
-
-A coluna K é o Estoque Bloqueado
-
-A coluna L é o Estoque PCP
-
-A coluna M é o Status
-
-A coluna N é o Grupo
-
-A coluna O é a Desc Prod
-
-A coluna P é o Rot
-
-A coluna Q é a Qtde itens
-
-A coluna R é o Altern*
-
-A coluna S é a Qtde Comprada
-
-A coluna T é a Qtde 1ª entrega
-
-A coluna U é a Dt 1ª entrega
-
-A coluna V é a Qtde 2ª entrega
-
-A coluna W é a Dt 2ª entrega
-
-A coluna X é a Qtde 3ª entrega
-
-A coluna Y é a Dt 3ª entrega
-
-A coluna Z é a Qtde em pedido
-
-A coluna AA é o Prazo de entrega
-
-A coluna AB é o Plano mês0
-
-A coluna AC é a Explosão mês0
-
-A coluna AD é o Saldo mês0
-
-A coluna AE é o Qtde itens ok Mês0
-
-A coluna AF é o Status materiais por material mês0
-
-A coluna AG é o Saldo2
-
-A coluna AH é o Qtde itens ok2
-
-A coluna AI é o Status materiais por material2
-
-A coluna AJ é o Status materiais por produto
-
-A coluna AK é o Disp. Mês0
-
-A coluna AL é o Status Compras
-
-A coluna AM é o Prazo entrega acessório
-
-A coluna AN é o Consumo Mês0
-
-A coluna AO é o Plano mês1
-
-A coluna AP é o Explosão mês1
-
-A coluna AQ é o Saldo mês1
-
-A coluna AR é o Qtde itens ok Mês1
-
-A coluna AS é o Status materiais por material mês1
-
-A coluna AT é o Status materiais por produto mês1
-
-A coluna AU é o Saldo3
-
-A coluna AV é o Disp. Mês1
-
-A coluna AW é o Status Compras Mês1
-
-Aqui está o mapeamento completo e atualizado, consolidando os nomes das colunas com as definições lógicas que você explicou:
-
-A coluna A é o Item Pai (SKU que será produzido)
-A coluna B é o Item (Insumo/item de compra)
-A coluna C é a Descrição (Descrição do insumo, ex: caixa, parafuso)
-A coluna D é o Cód. Fornc
-A coluna E é a Descrição Fornc
-A coluna F é a Emb
-A coluna G é a Unid
-A coluna H é o Qtd Uso
-A coluna I é a Ult. Compra
-A coluna J é o Estoque
-A coluna K é o Estoque Bloqueado
-A coluna L é o Estoque PCP
-A coluna M é o Status
-A coluna N é o Grupo
-A coluna O é a Desc Prod
-A coluna P é o Rot
-A coluna Q é a Qtde itens
-A coluna R é o Altern*
-A coluna S é a Qtde Comprada
-A coluna T é a Qtde 1ª entrega
-A coluna U é a Dt 1ª entrega
-A coluna V é a Qtde 2ª entrega
-A coluna W é a Dt 2ª entrega
-A coluna X é a Qtde 3ª entrega
-A coluna Y é a Dt 3ª entrega
-A coluna Z é a Qtde em pedido
-A coluna AA é o Prazo de entrega
-A coluna AB é o Plano mês0
-A coluna AC é a Explosão mês0
-A coluna AD é o Saldo mês0
-A coluna AE é o Qtde itens ok Mês0
-A coluna AF é o Status materiais por material mês0 (Status com base no estoque atual)
-A coluna AG é o Saldo2
-A coluna AH é o Qtde itens ok2
-A coluna AI é o Status materiais por material2 (Status considerando as entregas/pedidos)
-A coluna AJ é o Status materiais por produto (Lógica de conjunto: se faltar 1 insumo, marca "falta comprar" para todos os itens do mesmo Pai)
-A coluna AK é o Disp. Mês0 (Disponibilidade de material para o mês atual)
-A coluna AL é o Status Compras (Indicador principal de status)
-A coluna AM é o Prazo entrega acessório
-A coluna AN é o Consumo Mês0
-A coluna AO é o Plano mês1
-A coluna AP é o Explosão mês1
-A coluna AQ é o Saldo mês1
-A coluna AR é o Qtde itens ok Mês1
-A coluna AS é o Status materiais por material mês1 (Status do estoque para o mês 1, considerando o MRP do mês 0)
-A coluna AT é o Status materiais por produto mês1 (Status do produto/conjunto para o mês 1, considerando o MRP do mês 0)
-A coluna AU é o Saldo3
-A coluna AV é o Disp. Mês1
-A coluna AW é o Status Compras Mês1
-
-consegue entender o que é a coluna W ? que significa DT2° entrega ?
-
-Sim, com base no fluxo de planejamento (MRP) que você estruturou, a interpretação técnica é a seguinte:
-
-A coluna W (Dt 2ª entrega) significa a Data prevista para a chegada da segunda remessa de um pedido de compra que foi fracionado pelo fornecedor ou pelo seu setor de compras.
-
-No contexto da sua planilha:
-
-O que ela representa: É um marco temporal no seu cronograma de suprimentos. Se você comprou 1.000 parafusos (Coluna S) e o fornecedor não consegue entregar tudo de uma vez, ele divide em lotes. A Coluna W diz exatamente quando o segundo lote entrará no seu estoque físico.
-
-Impacto no cálculo: Essa data é crucial para as colunas de Status materiais por material2 (AI) e Status materiais por produto (AJ). O seu sistema de fórmulas provavelmente olha para essa data para saber se o insumo chegará a tempo de atender o Plano mês0 (AB) ou se ele só ficará disponível para o mês1.
-
-Lógica de Sequência: Ela trabalha em conjunto com a coluna V (Qtde 2ª entrega). Enquanto a V diz "quanto" está vindo, a W diz "quando".
-
-Em resumo: É a informação que diz ao seu PCP se o material "está a caminho" para uma data específica, permitindo que o status do Item Pai (A) mude de "Falta Comprar" para "Em Trânsito" ou "Ok", dependendo da urgência da sua produção.
-
-show, faça isso para todos os que eu nao dei explicação, explique de forma breve e me mande neste formato:
-
-A coluna A é o Item Pai
-
-A coluna B é o Item
-
-A coluna C é a Descrição
-
-A coluna D é o Cód. Fornc
-
-A coluna E é a Descrição Fornc
-
-A coluna F é a Emb
-
-A coluna G é a Unid
-
-A coluna H é o Qtd Uso
-
-A coluna I é a Ult. Compra
-
-A coluna J é o Estoque
-
-A coluna K é o Estoque Bloqueado
-
-A coluna L é o Estoque PCP
-
-A coluna M é o Status
-
-A coluna N é o Grupo
-
-A coluna O é a Desc Prod
-
-A coluna P é o Rot
-
-A coluna Q é a Qtde itens
-
-A coluna R é o Altern*
-
-A coluna S é a Qtde Comprada
-
-A coluna T é a Qtde 1ª entrega
-
-A coluna U é a Dt 1ª entrega
-
-A coluna V é a Qtde 2ª entrega
-
-A coluna W é a Dt 2ª entrega
-
-A coluna X é a Qtde 3ª entrega
-
-A coluna Y é a Dt 3ª entrega
-
-A coluna Z é a Qtde em pedido
-
-A coluna AA é o Prazo de entrega
-
-A coluna AB é o Plano mês0
-
-A coluna AC é a Explosão mês0
-
-A coluna AD é o Saldo mês0
-
-A coluna AE é o Qtde itens ok Mês0
-
-A coluna AF é o Status materiais por material mês0
-
-A coluna AG é o Saldo2
-
-A coluna AH é o Qtde itens ok2
-
-A coluna AI é o Status materiais por material2
-
-A coluna AJ é o Status materiais por produto
-
-A coluna AK é o Disp. Mês0
-
-A coluna AL é o Status Compras
-
-A coluna AM é o Prazo entrega acessório
-
-A coluna AN é o Consumo Mês0
-
-A coluna AO é o Plano mês1
-
-A coluna AP é o Explosão mês1
-
-A coluna AQ é o Saldo mês1
-
-A coluna AR é o Qtde itens ok Mês1
-
-A coluna AS é o Status materiais por material mês1
-
-A coluna AT é o Status materiais por produto mês1
-
-A coluna AU é o Saldo3
-
-A coluna AV é o Disp. Mês1
-
-A coluna AW é o Status Compras Mês1
-
-Aqui está o mapeamento completo com as breves explicações para as colunas que faltavam, mantendo as suas definições para as demais:
-
-A coluna A é o Item Pai (SKU que será produzido)
-A coluna B é o Item (Insumo/item de compra)
-A coluna C é a Descrição (Descrição do insumo, ex: caixa, parafuso)
-A coluna D é o Cód. Fornc (Código de identificação do fornecedor do insumo)
-A coluna E é a Descrição Fornc (Nome ou razão social do fornecedor)
-A coluna F é a Emb (Padrão de embalagem de compra do item)
-A coluna G é a Unid (Unidade de medida, como UN, KG ou PC)
-A coluna H é o Qtd Uso (Quantidade necessária do insumo para fazer 1 item pai)
-A coluna I é a Ult. Compra (Data ou registro da última aquisição do insumo)
-A coluna J é o Estoque (Saldo físico total disponível em estoque)
-A coluna K é o Estoque Bloqueado (Saldo retido por qualidade ou avaria)
-A coluna L é o Estoque PCP (Saldo de estoque disponível especificamente para produção)
-A coluna M é o Status (Situação cadastral do item, ex: Ativo/Inativo)
-A coluna N é o Grupo (Categoria ou família a qual o material pertence)
-A coluna O é a Desc Prod (Descrição comercial ou detalhada do produto final)
-A coluna P é o Rot (Roteiro de produção ou indicação de rota logística)
-A coluna Q é a Qtde itens (Cálculo total de itens na estrutura)
-A coluna R é o Altern* (Indica se existe um item substituto para este insumo)
-A coluna S é a Qtde Comprada (Volume total solicitado no pedido de compra)
-A coluna T é a Qtde 1ª entrega (Quantidade prevista para o primeiro lote de entrega)
-A coluna U é a Dt 1ª entrega (Data prevista para a chegada do primeiro lote)
-A coluna V é a Qtde 2ª entrega (Quantidade prevista para o segundo lote de entrega)
-A coluna W é a Dt 2ª entrega (Data prevista para a chegada do segundo lote)
-A coluna X é a Qtde 3ª entrega (Quantidade prevista para o terceiro lote de entrega)
-A coluna Y é a Dt 3ª entrega (Data prevista para a chegada do terceiro lote)
-A coluna Z é a Qtde em pedido (Saldo total que ainda falta ser entregue pelos fornecedores)
-A coluna AA é o Prazo de entrega (Lead time de fornecimento do item)
-A coluna AB é o Plano mês0 (Quantidade total do Item Pai planejada para o mês atual)
-A coluna AC é a Explosão mês0 (Necessidade bruta de insumos para atender o plano do mês atual)
-A coluna AD é o Saldo mês0 (Projeção de estoque final do insumo após o plano do mês atual)
-A coluna AE é o Qtde itens ok Mês0 (Quantidade de insumos já garantidos para o mês atual)
-A coluna AF é o Status materiais por material mês0 (Status com base no estoque atual)
-A coluna AG é o Saldo2 (Cálculo secundário de saldo de estoque)
-A coluna AH é o Qtde itens ok2 (Quantidade de itens validados no segundo critério)
-A coluna AI é o Status materiais por material2 (Status considerando as entregas/pedidos)
-A coluna AJ é o Status materiais por produto (Lógica de conjunto: se faltar 1 insumo, marca "falta comprar" para todos os itens do mesmo Pai)
-A coluna AK é o Disp. Mês0 (Disponibilidade de material para o mês atual)
-A coluna AL é o Status Compras (Indicador principal de status)
-A coluna AM é o Prazo entrega acessório (Lead time específico para itens complementares)
-A coluna AN é o Consumo Mês0 (Previsão de saída do material no mês atual)
-A coluna AO é o Plano mês1 (Quantidade do Item Pai planejada para o mês seguinte)
-A coluna AP é o Explosão mês1 (Necessidade bruta de insumos para o mês seguinte)
-A coluna AQ é o Saldo mês1 (Projeção de estoque final para o mês seguinte)
-A coluna AR é o Qtde itens ok Mês1 (Quantidade de insumos garantidos para o mês seguinte)
-A coluna AS é o Status materiais por material mês1 (Status do estoque para o mês 1, considerando o MRP do mês 0)
-A coluna AT é o Status materiais por produto mês1 (Status do produto/conjunto para o mês 1, considerando o MRP do mês 0)
-A coluna AU é o Saldo3 (Terceira verificação de projeção de saldo)
-A coluna AV é o Disp. Mês1 (Disponibilidade de material projetada para o mês seguinte)
-A coluna AW é o Status Compras Mês1 (Indicador de decisão de compra para o próximo período)
-
-preciso fazer o import range dessa planilha:
-
-https://docs.google.com/spreadsheets/d/1XgIlFErNDo3LPFkLpx2CiirSeROpk16pWkqulpM6jGg/edit?gid=768106225#gid=768106225
-
-
-
-da aba Alternativos
-
-das colunas ABCDEFG
-
-Para realizar o IMPORTRANGE especificamente da aba Alternativos e das colunas A até G, utilize a fórmula abaixo:
-
-Excel
-=IMPORTRANGE("1XgIlFErNDo3LPFkLpx2CiirSeROpk16pWkqulpM6jGg"; "Alternativos!A:G")
-O que cada parte da fórmula faz:
-"1XgIlFErNDo3LPFkLpx2CiirSeROpk16pWkqulpM6jGg": É a chave de identificação (ID) da sua planilha.
-
-"Alternativos!A:G": Indica que o Google Sheets deve buscar os dados na aba chamada Alternativos, limitando-se às colunas de A até G.
-
-Lembretes Importantes:
-Permitir Acesso: Logo após colar a fórmula na nova planilha, aparecerá um erro #REF!. Você precisa passar o mouse sobre a célula e clicar no botão azul "Permitir Acesso" que aparecerá no pop-up.
-
-Configuração Regional: Se a sua planilha estiver configurada para os Estados Unidos, troque o ponto e vírgula (;) por uma vírgula (,):
-
-=IMPORTRANGE("ID_DA_PLANILHA", "Alternativos!A:G")
-
-Cabeçalhos: Como você já mapeou as colunas anteriormente, as colunas que virão nesse intervalo (A-G) correspondem a:
-
-A: Item Pai
-
-B: Item
-
-C: Descrição
-
-D: Cód. Fornc
-
-E: Descrição Fornc
-
-F: Emb
-
-G: Unid
-
-com base nisto aqui:
-
-
-
-A coluna A é o Item Pai (SKU que será produzido)
-
-A coluna B é o Item (Insumo/item de compra)
-
-A coluna C é a Descrição (Descrição do insumo, ex: caixa, parafuso)
-
-A coluna D é o Cód. Fornc (Código de identificação do fornecedor do insumo)
-
-A coluna E é a Descrição Fornc (Nome ou razão social do fornecedor)
-
-A coluna F é a Emb (Padrão de embalagem de compra do item)
-
-A coluna G é a Unid (Unidade de medida, como UN, KG ou PC)
-
-A coluna H é o Qtd Uso (Quantidade necessária do insumo para fazer 1 item pai)
-
-A coluna I é a Ult. Compra (Data ou registro da última aquisição do insumo)
-
-A coluna J é o Estoque (Saldo físico total disponível em estoque)
-
-A coluna K é o Estoque Bloqueado (Saldo retido por qualidade ou avaria)
-
-A coluna L é o Estoque PCP (Saldo de estoque disponível especificamente para produção)
-
-A coluna M é o Status (Situação cadastral do item, ex: Ativo/Inativo)
-
-A coluna N é o Grupo (Categoria ou família a qual o material pertence)
-
-A coluna O é a Desc Prod (Descrição comercial ou detalhada do produto final)
-
-A coluna P é o Rot (Roteiro de produção ou indicação de rota logística)
-
-A coluna Q é a Qtde itens (Cálculo total de itens na estrutura)
-
-A coluna R é o Altern* (Indica se existe um item substituto para este insumo)
-
-A coluna S é a Qtde Comprada (Volume total solicitado no pedido de compra)
-
-A coluna T é a Qtde 1ª entrega (Quantidade prevista para o primeiro lote de entrega)
-
-A coluna U é a Dt 1ª entrega (Data prevista para a chegada do primeiro lote)
-
-A coluna V é a Qtde 2ª entrega (Quantidade prevista para o segundo lote de entrega)
-
-A coluna W é a Dt 2ª entrega (Data prevista para a chegada do segundo lote)
-
-A coluna X é a Qtde 3ª entrega (Quantidade prevista para o terceiro lote de entrega)
-
-A coluna Y é a Dt 3ª entrega (Data prevista para a chegada do terceiro lote)
-
-A coluna Z é a Qtde em pedido (Saldo total que ainda falta ser entregue pelos fornecedores)
-
-A coluna AA é o Prazo de entrega (Lead time de fornecimento do item)
-
-A coluna AB é o Plano mês0 (Quantidade total do Item Pai planejada para o mês atual)
-
-A coluna AC é a Explosão mês0 (Necessidade bruta de insumos para atender o plano do mês atual)
-
-A coluna AD é o Saldo mês0 (Projeção de estoque final do insumo após o plano do mês atual)
-
-A coluna AE é o Qtde itens ok Mês0 (Quantidade de insumos já garantidos para o mês atual)
-
-A coluna AF é o Status materiais por material mês0 (Status com base no estoque atual)
-
-A coluna AG é o Saldo2 (Cálculo secundário de saldo de estoque)
-
-A coluna AH é o Qtde itens ok2 (Quantidade de itens validados no segundo critério)
-
-A coluna AI é o Status materiais por material2 (Status considerando as entregas/pedidos)
-
-A coluna AJ é o Status materiais por produto (Lógica de conjunto: se faltar 1 insumo, marca "falta comprar" para todos os itens do mesmo Pai)
-
-A coluna AK é o Disp. Mês0 (Disponibilidade de material para o mês atual)
-
-A coluna AL é o Status Compras (Indicador principal de status)
-
-A coluna AM é o Prazo entrega acessório (Lead time específico para itens complementares)
-
-A coluna AN é o Consumo Mês0 (Previsão de saída do material no mês atual)
-
-A coluna AO é o Plano mês1 (Quantidade do Item Pai planejada para o mês seguinte)
-
-A coluna AP é o Explosão mês1 (Necessidade bruta de insumos para o mês seguinte)
-
-A coluna AQ é o Saldo mês1 (Projeção de estoque final para o mês seguinte)
-
-A coluna AR é o Qtde itens ok Mês1 (Quantidade de insumos garantidos para o mês seguinte)
-
-A coluna AS é o Status materiais por material mês1 (Status do estoque para o mês 1, considerando o MRP do mês 0)
-
-A coluna AT é o Status materiais por produto mês1 (Status do produto/conjunto para o mês 1, considerando o MRP do mês 0)
-
-A coluna AU é o Saldo3 (Terceira verificação de projeção de saldo)
-
-A coluna AV é o Disp. Mês1 (Disponibilidade de material projetada para o mês seguinte)
-
-A coluna AW é o Status Compras Mês1 (Indicador de decisão de compra para o próximo período)
-
-
-
-eu preciso gerar um prompt para o claude fazer um dashboard em html deste meu relatório, que me entregue os meus riscos, o meu nível de serviço, o que falta, o que a parcial, o que ta pendente e afins
-
-Para que o Claude gere um dashboard em HTML de alto nível, o prompt precisa ser técnico e fornecer o contexto da lógica de dependência (o "Item Pai") que você explicou.
-
-Aqui está uma sugestão de prompt estruturado para você copiar e colar:
-
-Prompt para o Claude
-"Aja como um desenvolvedor Full Stack e especialista em Supply Chain. Preciso que você crie um dashboard interativo (Single Page Application) em HTML, CSS (Tailwind) e JavaScript (Chart.js) baseado em um relatório de MRP que exporto em CSV/JSON.
-
-Contexto dos Dados:
-O relatório possui 49 colunas (de A a AW). As principais lógicas são:
-
-Dependência de Conjunto (Coluna AJ): Se um único insumo (Item B) faltar, o Produto Pai (Item A) está comprometido. O dashboard deve refletir o risco por 'Item Pai'.
-
-Horizonte Temporal: Analisamos o Mês atual (Mês 0) e a projeção para o próximo mês (Mês 1).
-
-Indicador de Decisão: A coluna AL (Status Compras) é o meu norte principal.
-
-Requisitos do Dashboard:
-
-KPIs de Topo (Cards):
-
-Nível de Serviço Mês 0: % de Itens Pai com status 'OK'.
-
-Risco de Ruptura: Quantidade de itens na coluna AJ com 'Falta Comprar'.
-
-Pendência de Recebimento: Total da coluna Z (Qtde em pedido).
-
-Disponibilidade Geral: Média da coluna AK.
-
-Gráficos:
-
-Gráfico de Barras: Status de Materiais (Coluna AF) e Status c/ Entrega (Coluna AI).
-
-Visão Comparativa: Plano vs. Explosão (Mês 0 vs. Mês 1).
-
-Pareto de Fornecedores: Quais fornecedores (Coluna E) têm mais itens pendentes ou em atraso.
-
-Tabela de Alerta (Críticos):
-
-Uma tabela que mostre apenas os Itens Pai (Coluna A) que possuem 'Falta Comprar' na coluna AJ, listando quais insumos (Coluna C) são o gargalo.
-
-Filtros:
-
-Filtro por Grupo (Coluna N) e Status Compras (Coluna AL).
-
-Estilo Visual:
-
-Design moderno, 'Dark Mode' ou corporativo limpo.
-
-Use cores semafóricas: Verde (OK), Amarelo (Parcial/Em Trânsito), Vermelho (Crítico/Falta).
-
-Entrega:
-Forneça o código em um arquivo único HTML que inclua o CSS e o JS. Crie uma variável const data no início do script com dados fictícios de exemplo que sigam exatamente o mapeamento de colunas de A a AW que te passei abaixo:
-
-[COLE AQUI A LISTA DE A a AW QUE VOCÊ ME MANDOU]"
-
-Por que usar este prompt?
-Lógica de Conjunto: Ele força o Claude a considerar a coluna AJ, garantindo que o dashboard não mostre que "está tudo bem" só porque você tem estoque de 90% dos parafusos, se falta o motor.
-
-Ação Imediata: Ao pedir a tabela de "Críticos", você foca no que realmente importa: onde está o gargalo que impede a produção.
-
-Portabilidade: Pedir um arquivo único facilita para você abrir em qualquer navegador ou até incorporar dentro de uma página do Google Sites, se desejar.
-
-Dica: Depois que ele gerar o código, você pode simplesmente pedir: "Claude, agora me mostre como faço para conectar esse dashboard direto com a minha planilha do Google via API ou exportação CSV".
-
-show isso é a aba "base" que me da uma análise geral dos insumos.
-
-
-
-eu também possuo a aba "alteracao" que indica o que foi alterado no plano de produção.
-
-a coluna A é o item pai
-
-a coluna B é a descrição
-
-a coluna C é a quantidade atual
-
-a coluna D é a quantidade anterior
-
-a coluna E é a alteração
-
-a coluna F é o ano mês (ex: "2026-04")
-
-a coluna G é o status de modificação (se foi inserido, se foi excluido se foi modificado para mais ou para menos)
-
-a coluna H é o grupo
-
-a coluna I é a data de modificação (ex: "17/04/2026 12:47:29")
-
-a coluna J é o preço do item pai
-
-a coluna K é o valor em reais da alteração
-
-a coluna L é o valor absoluto da alteração
-
-Entendido. Essa aba "alteracao" é fundamental para o seu dashboard, pois ela explica o "porquê" das faltas de materiais. Se um plano aumentou muito de última hora, o risco na aba "base" faz mais sentido.
-
-Para que o Claude (ou qualquer IA) integre isso no Dashboard HTML, você precisa adicionar essa camada de Inteligência de Mudança. Aqui está o mapeamento atualizado para você incluir no seu prompt:
-
-Mapeamento da Aba "Alteração" (Log de Modificações)
-Coluna A: Item Pai (SKU alterado)
-
-Coluna B: Descrição
-
-Coluna C: Quantidade Atual (Novo objetivo de produção)
-
-Coluna D: Quantidade Anterior (O que estava planejado antes)
-
-Coluna E: Alteração (Diferença quantitativa entre o novo e o antigo)
-
-Coluna F: Ano Mês (Referência temporal, ex: "2026-04")
-
-Coluna G: Status de Modificação (Inserido, Excluído, Modificado +/-)
-
-Coluna H: Grupo
-
-Coluna I: Data de Modificação (Carimbo de data/hora da mudança)
-
-Coluna J: Preço do Item Pai (Valor unitário do SKU final)
-
-Coluna K: Valor em Reais da Alteração (Impacto financeiro da mudança)
-
-Coluna L: Valor Absoluto da Alteração (Módulo da mudança para métricas de volume)
-
-Adendo ao seu Prompt do Dashboard
-Ao enviar o prompt para o Claude, adicione este parágrafo sobre a Análise de Impacto:
-
-Módulo de Volatilidade (Aba Alteração):
-O dashboard deve ter uma seção de 'Análise de Volatilidade' que compare os dados da aba 'base' com a aba 'alteracao'.
-
-Cruzamento de Dados: Se um 'Item Pai' na aba 'base' estiver com status 'Falta Comprar' (Coluna AJ), verifique na aba 'alteracao' se houve um aumento de demanda recente para esse item (Coluna G).
-
-Impacto Financeiro: Mostre o valor total das alterações (Soma da Coluna K) para entender o impacto no fluxo de caixa de compras.
-
-Top 5 Mudanças: Uma lista dos itens que mais sofreram alteração 'Para Mais' no último mês, pois estes representam o maior risco de suprimentos.
-
-Com essas duas abas, seu dashboard não será apenas visual, ele será prescritivo: ele vai dizer "Estamos com falta do Insumo X porque o Plano de Produção do Item Pai Y aumentou 30% no dia 17/04".
-
-Isso fecha o ciclo completo do seu MRP. Quer que eu te ajude a estruturar como seria o visual dessa parte de alterações no HTML?
-
-ótimo, adicione ao prompt as dificuldade do setor de compras, eles estão sendo cobrados por não entregar materiais, mas não conseguem mapear as alterações e entregar em dados de forma visual o impacto de uma alteração de ultima hora, precisamos casar se o que falta é fruto de uma alteração de plano de produção, se existe essa relação para que possamos dar mais passos adiante.
-
-verificar se a alteração e o prazo de entrega condiz com o tempo hábil de entrega do setor de compras
-
-
-
-temos como objetivo andar 1 mês na frente e ter previsivilidade e propor uma data de fechamento de plano de produção.
-
-
-
-é casar a aba 'base' que é a planilha de análise de acessório e comparar a disponibilidade total com o que foi alterado.
-
-
-
-
-
-preciso de um prompt para enviar ao claude para que ele entenda.
-
-
-
-segue o link da planilha:https://docs.google.com/spreadsheets/d/14jb6fVTvH148n4qSyZtQLytLSy-t6mv9vq5VQ-dzlPg/edit?gid=0#gid=0
-
-
-
-
-
-segue exemplo de extração de dados para gerar o relatório html:
-
-
-
-
-
-
-
-    <label>🔗 Google Sheets</label>
-
-    <input type="text" id="sheet-url"
-
-      placeholder="Cole o link da planilha..."
-
-      value="https://docs.google.com/spreadsheets/d/1C9tUTh4QVT67UbAdx0j04CBnHAqrrV-28ozhG0RfTQ8/edit?gid=1769742644#gid=1769742644" />
-
-    <button class="btn" onclick="loadSheet()">Carregar</button>
-
-
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Relatório de Estoque — Painéis</title>
-
+<title>Supply Chain Intelligence — Defesa de Compras</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-
-
-
-
-
-tem esse outro aqui também:
-
-
-
-const SHEET_ID = '1MFnPmUfxxzE1gjJzGVlVmdFOaHI-TmqonLnRGQNNQC8';
-
-const GID_ACOMPANHAMENTO = '0'; // gid da aba Acompanhamento_r1 (verifique na URL)
-
-const GID_MOVIGRAMA      = '1073486984'; // gid da aba basemovigrama (verifique na URL da planilha)
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Recebimento de Madeira — Relatório Gerencial</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-
-
-
-
-
-
-
-a planilha ja é pública e pronta para ser utilizada.
-
-Este é um desafio clássico de S&OP (Sales and Operations Planning). O setor de compras muitas vezes leva a culpa por uma falha que, na verdade, é de planejamento ou de volatilidade excessiva da demanda.
-
-Vou estruturar o prompt para o Claude focando na "Defesa de Compras". O objetivo é que o dashboard mostre: "Não entregamos o Item X porque ele entrou no plano há 2 dias, mas o prazo de entrega (Lead Time) dele é de 15 dias".
-
-Prompt Estruturado para o Claude
-"Aja como um Engenheiro de Dados e Especialista em Supply Chain. Preciso de um Dashboard em HTML único (SPA) que utilize a API do Google Sheets para ler duas abas específicas e gerar um diagnóstico de previsibilidade e risco para o setor de compras.
-
-1. Fontes de Dados (Google Sheets):
-
-Planilha: 14jb6fVTvH148n4qSyZtQLytLSy-t6mv9vq5VQ-dzlPg
-
-Aba 'base': Contém o MRP (Colunas A até AW). Foco na Coluna AJ (Status por Produto) e AA (Prazo de Entrega).
-
-Aba 'alteracao': Contém o histórico de mudanças (Colunas A até L). Foco na Coluna E (Qtd Alterada), G (Status Modificação) e I (Data da Modificação).
-
-2. O Problema Central (O 'Pulo do Gato'):
-O setor de compras é cobrado por rupturas, mas a causa raiz é a alteração de plano de última hora sem tempo hábil de compra. O dashboard deve cruzar:
-
-Data da Alteração (I) + Prazo de Entrega (AA) vs. Data Atual.
-
-Se Data da Alteração + Prazo de Entrega > Data Necessária, o sistema deve marcar como 'Risco de Planejamento' (Culpa do Plano) e não 'Atraso de Compra'.
-
-3. Requisitos do Dashboard:
-
-Gráfico de 'Causa Raiz de Falta': Pizza ou Barras mostrando: % Faltas por Mudança de Plano vs. % Faltas por Atraso de Fornecedor.
-
-Painel de Antecipação (Mês 1): Usar as colunas AO até AW para mostrar se já estamos com saldo negativo para o mês que vem, permitindo o objetivo de 'andar um mês na frente'.
-
-Índice de Volatilidade: Um medidor (Gauge) que mostra quanto o plano mudou nas últimas 48h (baseado na aba 'alteracao').
-
-Tabela de 'Inviáveis': Lista de itens que foram inseridos no plano (Aba Alteração, Coluna G) onde o Prazo de Entrega (Aba Base, Coluna AA) é maior que o tempo restante até o dia da produção.
-
-Sugestão de Data de Fechamento (Freeze Period): O sistema deve sugerir uma data para 'congelar' o plano de produção baseada no maior Lead Time (Coluna AA) dos itens críticos.
-
-4. Interface e Tecnologia:
-
-Use Tailwind CSS para um design moderno (estilo 'Glassmorphism' ou Dark Mode).
-
-Use Chart.js para os gráficos.
-
-O código deve incluir o mecanismo de fetch para as abas do Google Sheets via CSV export (/pub?output=csv&gid=X).
-
-Use as fontes 'Syne' e 'DM Mono' conforme os exemplos enviados.
-
-5. Estrutura de Dados:
-Considere as definições de colunas de A a AW para a Base e A a L para Alteração que enviei anteriormente."
-
-Dicas para implementar:
-Conexão com Sheets: Como sua planilha já é pública, o Claude usará o formato:
-https://docs.google.com/spreadsheets/d/ID_DA_PLANILHA/export?format=csv&gid=GID para ler os dados em tempo real.
-
-Lógica Visual de Semáforo:
-
-Verde: Disponível e plano estável.
-
-Amarelo: Falta material, mas está dentro do prazo de entrega do fornecedor.
-
-Vermelho: Falta material porque o plano mudou "em cima da hora" (Inviabilidade Técnica).
-
-Este dashboard será a ferramenta de defesa do setor de compras, provando por meio de dados que a previsibilidade depende de um "Freeze Period" (Período de Congelamento) do plano de produção.
-
-Deseja que eu detalhe mais alguma regra de cálculo específica para a "Data de Fechamento"?
-
-acha que assim fica claro para o claude ?
-
-
-
-tens que adicionar o mapeamento das colunas que fizemos antes, das duas abas
-
-Sim, o caminho é exatamente esse. O segredo para o Claude não se perder é a hierarquia das informações. Se você apenas jogar o link e os mapeamentos, ele pode focar mais na estética do que na inteligência dos dados.
-
-Para garantir que ele entenda perfeitamente a "dor" do setor de Compras, recomendo que você envie o prompt estruturado em blocos, exatamente como organizei abaixo.
-
-Aqui está a versão final e "mastigada" do prompt para você copiar e colar:
-
-Prompt Final para o Claude
-"Aja como um Engenheiro de Dados e Especialista em Supply Chain. Preciso que você desenvolva um Dashboard HTML único, moderno e interativo, conectado ao meu Google Sheets, com foco em Defesa do Setor de Compras e Previsibilidade.
-
-1. MAPEAMENTO DE DADOS (CONTEXTO)
-
-Aba 'BASE' (ID: 14jb6fVTvH148n4qSyZtQLytLSy-t6mv9vq5VQ-dzlPg / GID: 0)
-
-A: Item Pai (SKU produzido) | B: Item (Insumo) | C: Descrição
-
-AA: Prazo de entrega (Lead Time em dias)
-
-AJ: Status materiais por produto (Lógica de conjunto: se faltar 1 insumo, trava o Pai)
-
-AL: Status Compras (Indicador principal)
-
-AS até AW: Projeções do Mês 1 (Previsibilidade futura)
-(Considerar as demais colunas de A a AW conforme estrutura padrão de MRP)
-
-Aba 'ALTERACAO' (GID: 1769742644)
-
-A: Item Pai | E: Quantidade Alterada
-
-G: Status de Modificação (Inserido, Excluído, Modificado +/-)
-
-I: Data de Modificação (Timestamp da alteração)
-
-K/L: Impacto financeiro da alteração
-
-2. O DESAFIO TÉCNICO (LÓGICA DO DASHBOARD)
-O objetivo é provar se uma falta de material é erro de Compras ou falta de tempo hábil devido a mudanças no Plano de Produção.
-
-Cálculo de Inviabilidade: Se (Data Atual - Data de Modificação (I)) < Prazo de Entrega (AA), marque como 'Alteração Sem Tempo Hábil'.
-
-Objetivo: Propor uma 'Data de Fechamento de Plano' baseada no maior Lead Time da estrutura.
-
-3. REQUISITOS DO DASHBOARD (UI/UX)
-
-Filtros: Por Item Pai, Grupo e Status de Modificação.
-
-Cards de KPI: % de Aderência ao Plano, Valor Total de Alterações de Última Hora, e Top 5 Itens Críticos sem Tempo Hábil.
-
-Gráfico 1: Comparativo 'Estabilidade do Plano' vs 'Ruídos/Alterações'.
-
-Gráfico 2: Histograma de Lead Times (Quanto tempo compras precisa vs. quanto tempo o planejamento está dando).
-
-Estética: Use Tailwind CSS, fontes 'Syne' e 'DM Mono', modo escuro corporativo, ícones lucide-react e Chart.js.
-
-4. CÓDIGO DE CONEXÃO
-Use o modelo de fetch CSV para as duas abas. Segue exemplo de estrutura que já utilizo:
+<style>
+  :root {
+    --bg-deep: #080c14;
+    --bg-card: #0d1320;
+    --bg-card2: #111827;
+    --border: #1e2d45;
+    --border-bright: #2a4070;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-green: #10b981;
+    --accent-purple: #8b5cf6;
+    --text-primary: #e2e8f0;
+    --text-secondary: #64748b;
+    --text-muted: #334155;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --ok: #059669;
+    --mono: 'DM Mono', monospace;
+    --syne: 'Syne', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--syne);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59,130,246,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(139,92,246,0.05) 0%, transparent 50%);
+  }
+  .mono { font-family: var(--mono); }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border-bright); }
+  .card-header {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding: 14px 18px 0;
+  }
+  .kpi-value {
+    font-family: var(--syne);
+    font-weight: 800;
+    line-height: 1;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .badge-red { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+  .badge-amber { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+  .badge-green { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+  .badge-blue { background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+  .badge-purple { background: rgba(139,92,246,0.15); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.3); }
+  .badge-gray { background: rgba(100,116,139,0.15); color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+  .progress-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; transition: width 0.8s ease; }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: var(--bg-deep); }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .risk-row { border-left: 3px solid transparent; transition: all 0.15s; }
+  .risk-row:hover { background: rgba(59,130,246,0.05); }
+  .risk-row.critical { border-left-color: var(--danger); }
+  .risk-row.warning { border-left-color: var(--warning); }
+  .risk-row.ok { border-left-color: var(--ok); }
+  .freeze-card {
+    background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(59,130,246,0.08));
+    border: 1px solid rgba(139,92,246,0.3);
+  }
+  .loader {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; gap: 20px;
+  }
+  .loader-ring {
+    width: 48px; height: 48px; border: 3px solid var(--border);
+    border-top-color: var(--accent-blue); border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .tag {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+    padding: 1px 6px; border-radius: 3px; text-transform: uppercase;
+  }
+  .unavoidable-tag {
+    background: rgba(220,38,38,0.2); color: #fca5a5;
+    border: 1px solid rgba(220,38,38,0.4);
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+    padding: 1px 6px; border-radius: 3px;
+  }
+  .tooltip-wrapper { position: relative; display: inline-block; cursor: help; }
+  .tooltip-wrapper:hover .tooltip-box { display: block; }
+  .tooltip-box {
+    display: none; position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%);
+    background: #1e293b; border: 1px solid var(--border-bright);
+    color: var(--text-primary); font-family: var(--mono); font-size: 11px;
+    padding: 6px 10px; border-radius: 6px; white-space: nowrap; z-index: 100;
+  }
+  .section-divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 0;
+  }
+  .glitch-title { position: relative; }
+  .tab-btn {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    padding: 6px 16px; border-radius: 6px; border: 1px solid transparent;
+    cursor: pointer; transition: all 0.15s; text-transform: uppercase;
+  }
+  .tab-btn.active {
+    background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.4);
+    color: #93c5fd;
+  }
+  .tab-btn:not(.active) { color: var(--text-secondary); }
+  .tab-btn:not(.active):hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
+  #app { display: none; }
+  #error-panel { display: none; }
+  .chart-container { position: relative; }
+  .filter-chip {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.15s; color: var(--text-secondary);
+    background: transparent;
+  }
+  .filter-chip.active, .filter-chip:hover {
+    border-color: var(--accent-blue); color: #93c5fd;
+    background: rgba(59,130,246,0.1);
+  }
+  .defense-banner {
+    background: linear-gradient(90deg, rgba(239,68,68,0.1), rgba(245,158,11,0.1));
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader" class="loader">
+  <div class="loader-ring"></div>
+  <div style="font-family:var(--mono);font-size:12px;letter-spacing:0.15em;color:var(--text-secondary);">
+    CARREGANDO DADOS — GOOGLE SHEETS
+  </div>
+  <div id="loader-status" style="font-family:var(--mono);font-size:10px;color:var(--text-muted);">Conectando às abas BASE e ALTERACAO...</div>
+</div>
+
+<!-- Error Panel -->
+<div id="error-panel" style="display:none" class="loader">
+  <div style="font-size:32px;">⚠️</div>
+  <div style="font-family:var(--syne);font-size:18px;font-weight:700;color:#fca5a5;">Erro ao carregar dados</div>
+  <div id="error-msg" style="font-family:var(--mono);font-size:12px;color:var(--text-secondary);max-width:480px;text-align:center;line-height:1.6;"></div>
+  <div style="font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-top:8px;">
+    Verifique se a planilha está pública (Compartilhar → Qualquer pessoa com o link → Leitor)
+  </div>
+  <button onclick="loadData()" style="margin-top:16px;padding:8px 24px;background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.4);color:#93c5fd;border-radius:8px;font-family:var(--mono);font-size:12px;cursor:pointer;">
+    Tentar novamente
+  </button>
+</div>
+
+<!-- Main App -->
+<div id="app">
+  <!-- Top Header -->
+  <header style="border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;background:rgba(8,12,20,0.95);backdrop-filter:blur(12px);">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div>
+        <div style="font-family:var(--syne);font-size:18px;font-weight:800;letter-spacing:-0.02em;">
+          Supply Chain <span style="color:var(--accent-blue)">Intelligence</span>
+        </div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);letter-spacing:0.12em;margin-top:1px;">
+          DEFESA DO SETOR DE COMPRAS — PREVISIBILIDADE &amp; RISCO
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="pulse-dot" style="background:var(--accent-green)"></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);" id="last-update">--</span>
+      </div>
+      <div id="freeze-badge" style="font-family:var(--mono);font-size:10px;padding:4px 12px;border-radius:6px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);color:#c4b5fd;"></div>
+      <button onclick="loadData()" style="padding:6px 14px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;border-radius:8px;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;cursor:pointer;">
+        ↺ REFRESH
+      </button>
+    </div>
+  </header>
+
+  <main style="padding:24px 32px;max-width:1600px;margin:0 auto;">
+
+    <!-- Defense Banner -->
+    <div class="defense-banner" id="defense-banner" style="padding:12px 20px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:20px;">🛡️</span>
+        <div>
+          <div style="font-family:var(--syne);font-size:13px;font-weight:700;color:#fca5a5;" id="banner-title">Análise de Defesa de Compras</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);margin-top:2px;" id="banner-desc">Carregando correlação entre alterações e rupturas...</div>
+        </div>
+      </div>
+      <div id="banner-metrics" style="display:flex;gap:16px;flex-shrink:0;"></div>
+    </div>
+
+    <!-- KPIs Row -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+      <!-- KPI 1: Nível de Serviço -->
+      <div class="card" style="padding:20px;">
+        <div class="card-header">Nível de Serviço Mês0</div>
+        <div style="margin-top:12px;">
+          <div class="kpi-value" style="font-size:42px;" id="kpi-nivel-servico">—</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);margin-top:4px;" id="kpi-ns-detail">—</div>
+        </div>
+        <div class="progress-bar" style="margin-top:12px;">
+          <div class="progress-fill" id="kpi-ns-bar" style="background:var(--accent-green);width:0%"></div>
+        </div>
+      </div>
+
+      <!-- KPI 2: Risco Inevitável -->
+      <div class="card" style="padding:20px;border-color:rgba(239,68,68,0.3);">
+        <div class="card-header" style="color:#fca5a5;">Risco de Ruptura Inevitável</div>
+        <div style="margin-top:12px;">
+          <div class="kpi-value" style="font-size:42px;color:#ef4444;" id="kpi-risco">—</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);margin-top:4px;" id="kpi-risco-detail">—</div>
+        </div>
+        <div style="margin-top:12px;font-family:var(--mono);font-size:10px;color:#fca5a5;line-height:1.5;" id="kpi-risco-reason">
+          Itens onde a alteração ocorreu após o prazo hábil de Compras
+        </div>
+      </div>
+
+      <!-- KPI 3: Volatilidade do Plano -->
+      <div class="card" style="padding:20px;">
+        <div class="card-header">Volatilidade do Plano</div>
+        <div style="margin-top:12px;">
+          <div class="kpi-value" style="font-size:30px;color:var(--accent-amber);" id="kpi-volatilidade">—</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);margin-top:4px;" id="kpi-vol-detail">—</div>
+        </div>
+        <div class="progress-bar" style="margin-top:12px;">
+          <div class="progress-fill" id="kpi-vol-bar" style="background:var(--accent-amber);width:0%"></div>
+        </div>
+      </div>
+
+      <!-- KPI 4: Freeze Period -->
+      <div class="card freeze-card" style="padding:20px;">
+        <div class="card-header" style="color:#c4b5fd;">Freeze Period Sugerido</div>
+        <div style="margin-top:12px;">
+          <div class="kpi-value" style="font-size:36px;color:#a78bfa;" id="kpi-freeze">—</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);margin-top:4px;" id="kpi-freeze-detail">—</div>
+        </div>
+        <div style="margin-top:10px;font-family:var(--mono);font-size:10px;color:#c4b5fd;line-height:1.5;" id="kpi-freeze-reason">
+          Baseado no maior Lead Time dos itens críticos
+        </div>
+      </div>
+    </div>
+
+    <!-- Mês+1 Alerta Banner -->
+    <div id="mes1-alert" style="display:none;margin-bottom:24px;padding:14px 20px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:16px;">📅</span>
+        <span style="font-family:var(--syne);font-size:14px;font-weight:700;color:#fcd34d;">Previsão Mês+1 — Itens que Já Nascem em Falta</span>
+      </div>
+      <div id="mes1-content" style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);line-height:1.8;"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         ANÁLISE MENSAL: MÊS0 vs MÊS1
+    ══════════════════════════════════════════════ -->
+    <div style="margin-bottom:24px;">
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:12px;">
+        ▸ ANÁLISE INDIVIDUAL POR MÊS
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+        <!-- MÊS 0 -->
+        <div class="card" style="padding:20px;border-color:rgba(6,182,212,0.3);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <div class="card-header" style="padding:0;color:#67e8f9;">MÊS 0 — Ciclo Atual</div>
+              <div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-top:4px;">Diagnóstico do Mês Corrente</div>
+            </div>
+            <span class="badge badge-blue" id="mes0-badge">—</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div style="padding:12px;background:rgba(6,182,212,0.07);border:1px solid rgba(6,182,212,0.2);border-radius:8px;">
+              <div style="font-family:var(--mono);font-size:9px;color:#67e8f9;letter-spacing:0.1em;margin-bottom:6px;">NÍVEL DE SERVIÇO</div>
+              <div style="font-family:var(--syne);font-size:28px;font-weight:800;" id="mes0-ns">—</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);margin-top:2px;" id="mes0-ns-det">—</div>
+            </div>
+            <div style="padding:12px;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.2);border-radius:8px;">
+              <div style="font-family:var(--mono);font-size:9px;color:#fca5a5;letter-spacing:0.1em;margin-bottom:6px;">EM FALTA</div>
+              <div style="font-family:var(--syne);font-size:28px;font-weight:800;color:#ef4444;" id="mes0-falta">—</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);margin-top:2px;" id="mes0-falta-det">—</div>
+            </div>
+            <div style="padding:12px;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);border-radius:8px;">
+              <div style="font-family:var(--mono);font-size:9px;color:#fcd34d;letter-spacing:0.1em;margin-bottom:6px;">EM RISCO</div>
+              <div style="font-family:var(--syne);font-size:28px;font-weight:800;color:var(--accent-amber);" id="mes0-risco">—</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);margin-top:2px;">itens com risco de ruptura</div>
+            </div>
+            <div style="padding:12px;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:8px;">
+              <div style="font-family:var(--mono);font-size:9px;color:#6ee7b7;letter-spacing:0.1em;margin-bottom:6px;">DISPONÍVEL / OK</div>
+              <div style="font-family:var(--syne);font-size:28px;font-weight:800;color:var(--accent-green);" id="mes0-ok">—</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);margin-top:2px;">itens atendidos</div>
+            </div>
+          </div>
+          <div class="chart-container" style="height:180px;">
+            <canvas id="chartMes0Status"></canvas>
+          </div>
+        </div>
+
+        <!-- MÊS 1 -->
+        <div class="card" style="padding:20px;border-color:rgba(139,92,246,0.3);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <div class="card-header" style="padding:0;color:#c4b5fd;">MÊS 1 — Próximo Ciclo</div>
+              <div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-top:4px;">Projeção do Próximo Mês</div>
+            </div>
+            <span class="badge badge-purple" id="mes1-badge-v2">—</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div style="padding:12px;background:rgba(139,92,246,0.07);border:1px solid rgba(139,92,246,0.2);border-radius:8px;">
+              <div style="font-family:var(--mono);font-size:9px;color:#c4b5fd;letter-spacing:0.1em;margin-bottom:6px;">NÍVEL DE SERVIÇO PROJ.</div>
+              <div style="font-family:var(--syne);font-size:28px;font-weight:800;" id="mes1-ns">—</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);margin-top:2px;" id="mes1-ns-det">—</div>
+            </div>
+            <div style="padding:12px;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.2);border-radius:8px;">
+              <div style="font-family:var(--mono);font-size:9px;color:#fca5a5;letter-spacing:0.1em;margin-bottom:6px;">JÁ NASCE EM FALTA</div>
+              <div style="font-family:var(--syne);font-size:28px;font-weight:800;color:#ef4444;" id="mes1-falta-v2">—</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);margin-top:2px;" id="mes1-falta-det">—</div>
+            </div>
+            <div style="padding:12px;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);border-radius:8px;">
+              <div style="font-family:var(--mono);font-size:9px;color:#fcd34d;letter-spacing:0.1em;margin-bottom:6px;">EM RISCO MÊS1</div>
+              <div style="font-family:var(--syne);font-size:28px;font-weight:800;color:var(--accent-amber);" id="mes1-risco">—</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);margin-top:2px;">itens projetados em risco</div>
+            </div>
+            <div style="padding:12px;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:8px;">
+              <div style="font-family:var(--mono);font-size:9px;color:#6ee7b7;letter-spacing:0.1em;margin-bottom:6px;">PROJETADO OK</div>
+              <div style="font-family:var(--syne);font-size:28px;font-weight:800;color:var(--accent-green);" id="mes1-ok">—</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);margin-top:2px;">itens sem ruptura prevista</div>
+            </div>
+          </div>
+          <div class="chart-container" style="height:180px;">
+            <canvas id="chartMes1Status"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         ABASTECIMENTO E NÍVEL DE SERVIÇO POR ITEM (AF × AJ)
+    ══════════════════════════════════════════════ -->
+    <div class="card" style="margin-bottom:24px;">
+      <div style="padding:20px 20px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="card-header" style="padding:0;">Abastecimento (Col AF) × Nível de Serviço por Item (Col AJ)</div>
+          <div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-top:4px;">Rastreio de Abastecimento e Status de Atendimento por Item Pai</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="search-af-aj" oninput="filterAfAj()" placeholder="Buscar item..." style="padding:4px 10px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;color:var(--text-primary);font-family:var(--mono);font-size:11px;width:160px;outline:none;">
+          <span style="font-family:var(--mono);font-size:10px;color:var(--text-muted);" id="af-aj-count">0 itens</span>
+        </div>
+      </div>
+      <hr class="section-divider">
+      <div style="display:grid;grid-template-columns:120px 1fr 140px 140px 110px 90px;gap:0;padding:8px 20px;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text-muted);text-transform:uppercase;border-bottom:1px solid var(--border);">
+        <div>Item Pai</div>
+        <div>Descrição</div>
+        <div>Abastecimento (AF)</div>
+        <div>Nível Serviço (AJ)</div>
+        <div>Saldo Mês0</div>
+        <div>Lead Time</div>
+      </div>
+      <div id="af-aj-table" style="max-height:360px;overflow-y:auto;" class="scrollbar-thin"></div>
+      <div style="padding:10px 20px;border-top:1px solid var(--border);">
+        <div style="display:grid;grid-template-columns:repeat(4,auto);gap:16px;justify-content:start;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text-muted);" id="af-aj-ok-count"></div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text-muted);" id="af-aj-falta-count"></div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text-muted);" id="af-aj-risco-count"></div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text-muted);" id="af-aj-outros-count"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         COMPARAÇÃO: DATA ALTERAÇÃO vs DATA ENTREGA FINAL
+    ══════════════════════════════════════════════ -->
+    <div class="card" style="margin-bottom:24px;">
+      <div style="padding:20px 20px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="card-header" style="padding:0;">⏱ Comparação: Data Alteração (Col I — Aba Alteração) × Data Entrega Final (Col AM — Aba Base)</div>
+          <div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-top:4px;">Gap entre Mudança de Plano e Prazo de Entrega</div>
+        </div>
+        <div style="display:flex;gap:10px;" id="gap-kpis"></div>
+      </div>
+      <hr class="section-divider">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 20px;">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);letter-spacing:0.1em;margin-bottom:10px;text-transform:uppercase;">Distribuição do Gap (dias antes da entrega)</div>
+          <div class="chart-container" style="height:220px;">
+            <canvas id="chartGapAlt"></canvas>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);letter-spacing:0.1em;margin-bottom:10px;text-transform:uppercase;">Top Itens — Menor Gap (Mais Críticos)</div>
+          <div id="gap-top-table" style="max-height:220px;overflow-y:auto;" class="scrollbar-thin"></div>
+        </div>
+      </div>
+      <div style="padding:0 20px 16px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);letter-spacing:0.1em;margin-bottom:10px;text-transform:uppercase;">Todos os Itens com Alteração × Entrega</div>
+        <div style="display:grid;grid-template-columns:120px 1fr 110px 110px 90px 120px;gap:0;padding:8px 0;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text-muted);text-transform:uppercase;border-bottom:1px solid var(--border);">
+          <div>Item</div><div>Descrição</div><div>Dt. Alteração</div><div>Dt. Entrega</div><div>Gap (dias)</div><div>Risco</div>
+        </div>
+        <div id="gap-full-table" style="max-height:280px;overflow-y:auto;" class="scrollbar-thin"></div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+      <!-- Status Compras AL -->
+      <div class="card" style="padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+          <div>
+            <div class="card-header" style="padding:0;">Status Compras — Coluna AL (Mês0)</div>
+            <div style="font-family:var(--syne);font-size:14px;font-weight:700;margin-top:4px;">Distribuição de Status de Material</div>
+          </div>
+          <div id="chart-al-legend" style="display:flex;flex-direction:column;gap:4px;"></div>
+        </div>
+        <div class="chart-container" style="height:220px;">
+          <canvas id="chartStatusCompras"></canvas>
+        </div>
+      </div>
+
+      <!-- Histórico Mudanças por Grupo -->
+      <div class="card" style="padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+          <div>
+            <div class="card-header" style="padding:0;">Volatilidade por Grupo — Aba ALTERACAO</div>
+            <div style="font-family:var(--syne);font-size:14px;font-weight:700;margin-top:4px;">Impacto Financeiro de Alterações (R$)</div>
+          </div>
+        </div>
+        <div class="chart-container" style="height:220px;">
+          <canvas id="chartGrupos"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px;">
+      <!-- Top 10 SKUs -->
+      <div class="card" style="padding:20px;">
+        <div style="margin-bottom:16px;">
+          <div class="card-header" style="padding:0;">Top 10 SKUs — Maior Impacto Financeiro em Alterações</div>
+          <div style="font-family:var(--syne);font-size:14px;font-weight:700;margin-top:4px;">Valor Absoluto de Variação (R$)</div>
+        </div>
+        <div class="chart-container" style="height:260px;">
+          <canvas id="chartTop10"></canvas>
+        </div>
+      </div>
+
+      <!-- Correlação Alteração x Ruptura -->
+      <div class="card" style="padding:20px;">
+        <div style="margin-bottom:16px;">
+          <div class="card-header" style="padding:0;">Correlação: Alteração × Prazo de Compras</div>
+          <div style="font-family:var(--syne);font-size:14px;font-weight:700;margin-top:4px;">Distribuição de Viabilidade</div>
+        </div>
+        <div class="chart-container" style="height:260px;">
+          <canvas id="chartCorrelacao"></canvas>
+        </div>
+        <div id="correlacao-legend" style="display:flex;flex-direction:column;gap:6px;margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <!-- Critical Items Table -->
+    <div class="card" style="margin-bottom:16px;">
+      <div style="padding:20px 20px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="card-header" style="padding:0;">Tabela Crítica — Itens Pai com Falta (AJ = "Falta Comprar")</div>
+          <div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-top:4px;">
+            Rastreabilidade: Falta Ligada à Alteração de Plano?
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="filter-chip active" id="filter-all" onclick="filterTable('all')">Todos</button>
+          <button class="filter-chip" id="filter-unavoidable" onclick="filterTable('unavoidable')">🔴 Inevitável</button>
+          <button class="filter-chip" id="filter-altered" onclick="filterTable('altered')">⚠️ Alterado</button>
+          <button class="filter-chip" id="filter-ok" onclick="filterTable('ok')">✅ Compras Pode Resolver</button>
+          <input id="search-table" oninput="filterTable(currentFilter)" placeholder="Buscar item..." style="padding:4px 10px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;color:var(--text-primary);font-family:var(--mono);font-size:11px;width:160px;outline:none;">
+        </div>
+      </div>
+      <hr class="section-divider">
+      <!-- Table Header -->
+      <div style="display:grid;grid-template-columns:120px 1fr 120px 90px 90px 110px 130px 160px;gap:0;padding:8px 20px;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text-muted);text-transform:uppercase;border-bottom:1px solid var(--border);">
+        <div>Item Pai</div>
+        <div>Descrição</div>
+        <div>Grupo</div>
+        <div>Saldo Mês0</div>
+        <div>Lead Time</div>
+        <div>Status AJ</div>
+        <div>Alteração Recente</div>
+        <div>Veredicto Compras</div>
+      </div>
+      <!-- Table Body -->
+      <div id="critical-table" style="max-height:420px;overflow-y:auto;" class="scrollbar-thin"></div>
+      <div style="padding:10px 20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--mono);font-size:10px;color:var(--text-muted);" id="table-count">0 itens</span>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--text-secondary);">🔴 Alteração fora do prazo hábil &nbsp;|&nbsp; ⚠️ Alteração dentro do prazo &nbsp;|&nbsp; ✅ Sem alteração recente</span>
+      </div>
+    </div>
+
+    <!-- Mês+1 Detailed Table -->
+    <div class="card" style="margin-bottom:16px;">
+      <div style="padding:20px 20px 14px;display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div class="card-header" style="padding:0;">Visão Mês+1 — Colunas AS→AW</div>
+          <div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-top:4px;">
+            O que já nasce em falta no próximo mês?
+          </div>
+        </div>
+        <span class="badge badge-amber" id="mes1-count">0 itens</span>
+      </div>
+      <hr class="section-divider">
+      <div style="display:grid;grid-template-columns:120px 1fr 100px 100px 110px 140px;gap:0;padding:8px 20px;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--text-muted);text-transform:uppercase;border-bottom:1px solid var(--border);">
+        <div>Item Pai</div>
+        <div>Descrição</div>
+        <div>Plano Mês1</div>
+        <div>Saldo Mês1</div>
+        <div>Status Mat. Mês1</div>
+        <div>Status Compras Mês1</div>
+      </div>
+      <div id="mes1-table" style="max-height:320px;overflow-y:auto;" class="scrollbar-thin"></div>
+    </div>
+
+    <!-- Footer insight -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+      <!-- Defense Summary -->
+      <div class="card freeze-card" style="padding:20px;">
+        <div class="card-header" style="padding:0;color:#c4b5fd;">📋 Relatório de Defesa — Compras</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);margin-top:14px;line-height:2;" id="defense-report"></div>
+      </div>
+      <!-- Freeze Period Details -->
+      <div class="card" style="padding:20px;">
+        <div class="card-header" style="padding:0;">📅 Proposta de Freeze Period e Calendário de Planejamento</div>
+        <div id="freeze-detail" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer style="border-top:1px solid var(--border);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-family:var(--mono);font-size:10px;color:var(--text-muted);">SUPPLY CHAIN INTELLIGENCE — DEFESA DE COMPRAS</span>
+    <span style="font-family:var(--mono);font-size:10px;color:var(--text-muted);" id="footer-info">Sheet ID: 14jb6fVTvH148n4qSyZtQLytLSy-t6mv9vq5VQ-dzlPg</span>
+  </footer>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────
+   CONFIG
+───────────────────────────────────────────── */
 const SHEET_ID = '14jb6fVTvH148n4qSyZtQLytLSy-t6mv9vq5VQ-dzlPg';
 const GID_BASE = '0';
-const GID_ALTERACAO = '1769742644';
-
-Gere o código HTML completo e funcional."
-
-Por que esse prompt funciona?
-Ele define culpados (com dados): Ao pedir o cálculo de "Alteração Sem Tempo Hábil", você tira o peso das costas do comprador e coloca no Planejamento que mudou o SKU sem olhar o Lead Time.
-
-Foca na Solução: Ele pede uma sugestão de "Data de Fechamento", que é o que você precisa para ter paz no setor de Compras.
-
-É visualmente específico: O Claude vai usar as fontes que você gosta (Syne/DM Mono) e bibliotecas modernas.
-
-Dica Extra: Quando ele te entregar o código, se algo não funcionar na conexão, você diz: "O fetch da aba alteração não retornou dados, verifique se o delimitador do CSV está correto para o padrão brasileiro (ponto e vírgula vs vírgula)". Isso costuma resolver 90% dos problemas de conexão com Sheets.
-
-ta ótimo, mas além disso, ele precisa saber oque é as outras colunas para me dar um dica, ou achas que ele ja analisa quando olhar a planilha para analisar ?
-
-O Claude é excelente em lógica, mas ele não consegue "olhar" a planilha em tempo real para adivinhar o que está nas colunas se você não explicar. Ele verá apenas letras e números. Se você não der o mapa, ele pode confundir, por exemplo, o "Saldo2" com o "Saldo Mês 1".
-
-Para ele te dar dicas valiosas (como insights de estoque parado ou gargalos de fornecedor), ele precisa do mapeamento completo.
-
-Aqui está o prompt final, consolidado com as 49 colunas da Base + 12 colunas da Alteração, para que ele tenha o "cérebro" completo da sua operação:
-
-Prompt Final (Copie e Cole)
-"Aja como um Engenheiro de Supply Chain e Desenvolvedor Full Stack. Crie um Dashboard HTML interativo conectado via API (CSV) ao meu Google Sheets. O foco é Previsibilidade e Defesa do Setor de Compras.
-
-FONTE DE DADOS:
-
-Sheet ID: 14jb6fVTvH148n4qSyZtQLytLSy-t6mv9vq5VQ-dzlPg
-
-Aba BASE (GID: 0): Mapeamento de A a AW:
-A: Item Pai | B: Item | C: Descrição | D: Cód. Fornc | E: Descrição Fornc | F: Emb | G: Unid | H: Qtd Uso | I: Ult. Compra | J: Estoque | K: Estoque Bloqueado | L: Estoque PCP | M: Status | N: Grupo | O: Desc Prod | P: Rot | Q: Qtde itens | R: Altern* | S: Qtde Comprada | T: Qtde 1ª entrega | U: Dt 1ª entrega | V: Qtde 2ª entrega | W: Dt 2ª entrega | X: Qtde 3ª entrega | Y: Dt 3ª entrega | Z: Qtde em pedido | AA: Prazo de entrega | AB: Plano mês0 | AC: Explosão mês0 | AD: Saldo mês0 | AE: Qtde itens ok Mês0 | AF: Status mat. mês0 (Estoque atual) | AG: Saldo2 | AH: Qtde itens ok2 | AI: Status mat.2 (Com entregas) | AJ: Status por produto (Lógica de conjunto: se falta 1 insumo, trava o Pai) | AK: Disp. Mês0 | AL: Status Compras (Indicador Principal) | AM: Prazo entrega acessório | AN: Consumo Mês0 | AO: Plano mês1 | AP: Explosão mês1 | AQ: Saldo mês1 | AR: Qtde itens ok Mês1 | AS: Status mat. mês1 | AT: Status produto mês1 | AU: Saldo3 | AV: Disp. Mês1 | AW: Status Compras Mês1.
-
-Aba ALTERACAO (GID: 1769742644): Mapeamento de A a L:
-A: Item Pai | B: Descrição | C: Qtd Atual | D: Qtd Anterior | E: Alteração | F: Ano Mês | G: Status Modificação | H: Grupo | I: Data Modificação | J: Preço Pai | K: Valor Reais Alteração | L: Valor Absoluto.
-
-LÓGICA DE NEGÓCIO (ESSENCIAL):
-
-Risco de Planejamento: Se um item está na 'Alteração' e o tempo entre a 'Data Modificação' (I) e a data de hoje é menor que o 'Prazo de Entrega' (AA) na Base, o Dashboard deve apontar que a falta de material é impossível de ser resolvida por Compras no prazo.
-
-Visão Mês+1: Use as colunas AS até AW para mostrar o que já nasce 'morto' (em falta) para o próximo mês.
-
-Data de Fechamento: Sugira o 'Freeze Period' ideal com base no maior Lead Time (AA) encontrado nos itens críticos.
-
-REQUISITOS DO DASHBOARD:
-
-KPIs: Nível de Serviço (Itens OK na AJ), Volatilidade do Plano (Soma da Coluna L de Alteração), e Risco de Ruptura Inevitável.
-
-Gráficos: Status de Compras (AL), Histórico de Mudanças por Grupo (H), e Top 10 SKUs com maior impacto financeiro em alterações.
-
-Tabela Crítica: Listar Itens Pai onde AJ = 'Falta Comprar', destacando se houve alteração recente.
-
-ESTILO: HTML único, Tailwind CSS (Dark Mode), Chart.js, Fontes Syne e DM Mono. Inclua o script de carregamento CSV do Sheets."
-
-O que acontece agora?
-Com esse prompt, o Claude vai entender que:
-
-Se a coluna AJ estiver ruim, ele deve olhar para a AA (Prazo) e a I (Data da Mudança).
-
-Ele vai conseguir te dar a "Dica" de ouro: "Olha, seu estoque está saudável, mas o Planejamento inseriu 500 unidades do Item X ontem, e o prazo dele é 20 dias. Compras não tem como fazer milagre aqui."
-
-Isso é exatamente o que você precisa para dar os "próximos passos" e propor a data de fechamento do plano. Pronto para rodar?
-
-Eu preciso gerar um plano de ação de alteração de cadastros.
-
-
-
-na minha planilha atual, na aba "alternativos"
-
-eu possuo na coluna A o item padrão, na coluna B a descrição, na coluna C o item alternativo, na ocluna D a observação e a coluna E o que falta comprar.
-
-
-
-
-
-o plano de ação é de alterar a arvore do produto (cadastro), pois alguns alternativos são mais utilizados ou podem ser melhor aproveitados que o itens padrões.
-
-
-
-preciso mostrar o que utilizamos históricamente de material altrnativo e dar para a fábrica analisar se podemos trocar o item alternativo (coluna C) para o principal (coluna A)
-
-
-
-não é complicado preciso fazer isso de forma visual e de forma que eu consiga cobrar data de retorno principalmente.
-
-
-
-o meu objetivo é enxergar todos os alternativos possíveis e trocar o alternativo que for de melhor proveito para item principal.
-
-
-
-Mas primeiro a fábrica deve me informar se pode ou não
-
-Essa é uma estratégia excelente para reduzir o "efeito gargalo" no seu MRP. Se o item alternativo é mais fácil de comprar ou tem estoque mais estável, transformá-lo em principal na árvore (BOM) dá fluidez para o setor de Compras e para a Fábrica.
-
-Para que isso não se perca em conversas de corredor, você precisa de um Dashboard de Governança de Cadastros.
-
-Aqui está a estrutura de como organizar esse plano de ação de forma visual e cobrável, integrando com o que já temos:
-
-1. Estrutura de Dados (Aba Alternativos)
-Para o dashboard funcionar, certifique-se de que sua aba Alternativos tenha estas colunas conforme você descreveu:
-
-Col A: Item Padrão (O que está no cadastro hoje).
-
-Col B: Descrição.
-
-Col C: Item Alternativo (O candidato a virar principal).
-
-Col D: Observação (Motivo da sugestão).
-
-Col E: Status Compra/Falta (Urgência).
-
-Col F (Adicional sugerida): Status Fábrica (Pendente / Aprovado / Reprovado).
-
-Col G (Adicional sugerida): Prazo de Retorno (Data limite para a fábrica responder).
-
-2. O Prompt para o Claude (Adicionando o módulo de Plano de Ação)
-Adicione este bloco ao prompt que já vínhamos construindo. Ele vai criar uma aba ou seção específica de "Worklist de Engenharia/Fábrica":
-
-"Adicione ao Dashboard um Módulo de Governança de Engenharia baseado na aba 'Alternativos'.
-
-Objetivo: Facilitar a substituição de itens padrões por alternativos mais eficientes.
-
-Funcionalidades Necessárias:
-
-Métrica de Pendência: Um card destacando quantos itens estão aguardando aprovação da Fábrica e quantos já estão com o 'Prazo de Retorno' vencido.
-
-Tabela de Tomada de Decisão: Mostrar o Item Padrão (A) vs. Item Alternativo (C). Incluir uma coluna visual de 'Impacto em Compras' (se o item C está disponível e o A falta, destacar em verde).
-
-Filtro de Criticidade: Filtrar alternativos que resolvem os itens com status 'Falta Comprar' na aba Base.
-
-Gestão de Prazos: Criar um alerta visual (cor de fundo vermelha) para linhas onde a data atual ultrapassou o 'Prazo de Retorno'.
-
-Relatório de Eficiência de Cadastro: Mostrar o quanto do estoque 'travado' seria liberado se todos os alternativos propostos fossem aprovados (utilizando o preço do Item Pai da aba Base)."
-
-3. Como apresentar isso para a Fábrica (Fluxo de Cobrança)
-Para o seu Dashboard ser uma ferramenta de cobrança, ele deve gerar uma visualização assim:
-
-Item Padrão (Atual)	Candidato (Alternativo)	Motivo/Obs	Saldo Alternativo	Status Fábrica	Prazo Resposta
-Parafuso A	Parafuso B	Melhor Giro	5.000 un	⏳ Pendente	15/05/2026
-Caixa X	Caixa Y	Padronização	200 un	❌ Reprovado	10/05/2026
-4. Por que fazer isso no Dashboard HTML?
-Evidência: Quando a Fábrica disser que "Compras não entrega", você abre o dashboard e mostra: "Temos 15 sugestões de troca por itens que temos em estoque, mas a Fábrica ainda não aprovou a alteração do cadastro desde a semana passada".
-
-Histórico: O dashboard pode contar quantas vezes um alternativo foi usado. Se ele é usado em 80% das ordens de produção, por que ele ainda não é o principal?
-
-Data de Retorno: Ao colocar um contador de "Dias de Atraso" na tela, você cria um senso de urgência visual.
-
-Você quer que eu já integre esse bloco de "Ações de Alternativos" no prompt final do HTML para o Claude, ou prefere primeiro ajustar as colunas de data na sua planilha?
-
-faça esse dashboard dos alternativos
-
-Aqui tens o dashboard estruturado para resolver o teu problema de Governação de Cadastros e Defesa de Compras.
-
-Este ficheiro HTML foi desenhado para ser a tua "Torre de Controlo". Ele cruza a necessidade de produção com a viabilidade logística, permitindo-te cobrar a Fábrica com dados concretos.
-
-O que este Dashboard faz por ti:
-Módulo de Conversão de Alternativos: Uma tabela clara que coloca o "Item Padrão" ao lado do "Candidato Alternativo". Se o alternativo tem stock e o principal não, o sistema destaca isso como uma oportunidade de ouro para a Fábrica aprovar.
-
-Defesa de Compras: Uma secção dedicada a "Alertas de Inviabilidade". Se o planeamento alterou um item hoje que demora 20 dias a chegar para produzir daqui a 3 dias, o dashboard marca automaticamente como "Impossível Comprar".
-
-Gráfico de Causa Raiz: Mostra visualmente que a maior parte das faltas não é culpa de compras, mas sim de Mudanças de Plano sem Tempo Hábil.
-
-Controlo de Prazos: A coluna "Prazo Retorno" fica vermelha quando a Fábrica ultrapassa a data limite de resposta.
-
-Como utilizar:
-Faz o download do ficheiro HTML abaixo.
-
-Abre-o em qualquer navegador (Chrome, Edge, etc.).
-
-Podes usar este código como base para o Claude ligar diretamente à tua planilha Google (usando o fetch que discutimos anteriormente).
-
-O teu ficheiro HTML está pronto para download:
-Ícone do app HTML
- dashboard_...ternativos 
-HTML
-
-Dica para os próximos passos: Podes apresentar este dashboard na próxima reunião de S&OP para propor formalmente o "Freeze Period" (Período de Congelamento do Plano), mostrando que sem ele, a eficiência de compras nunca chegará aos 100%.
-
-
-
-
-
-Suas conversas com AVIDES Belém S/A não são usadas para aprimorar nossos modelos. O Gemini é uma IA e pode cometer erros. Sua privacidade e o GeminiAbre em uma nova janela
-
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard S&OP - Gestão de Alternativos & Compras</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-    <style>
-        body {
-            font-family: 'Syne', sans-serif;
-            background-color: #0f172a;
-            color: #f1f5f9;
+const GID_ALTERACAO = '1285375729';
+const TODAY = new Date();
+TODAY.setHours(0,0,0,0);
+
+let currentFilter = 'all';
+let allCriticalRows = [];
+let allAfAjRows = [];
+let charts = {};
+
+/* ─────────────────────────────────────────────
+   CSV LOADER
+───────────────────────────────────────────── */
+async function fetchCSV(gid) {
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${gid}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTPS ${res.status} ao buscar GID ${gid}`);
+  const text = await res.text();
+  return parseCSV(text);
+}
+
+function parseCSV(text) {
+  const lines = text.split('\n');
+  const headers = parseCSVLine(lines[0]);
+  const rows = [];
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    const values = parseCSVLine(line);
+    const row = {};
+    headers.forEach((h, idx) => { row[h] = values[idx] || ''; });
+    rows.push(row);
+  }
+  return { headers, rows };
+}
+
+function parseCSVLine(line) {
+  const result = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') {
+      if (inQ && line[i+1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (c === ',' && !inQ) {
+      result.push(cur.trim()); cur = '';
+    } else cur += c;
+  }
+  result.push(cur.trim());
+  return result;
+}
+
+/* ─────────────────────────────────────────────
+   HELPERS
+───────────────────────────────────────────── */
+function col(row, letter) {
+  // Convert letter (A=0, B=1, AA=26, etc.) to index
+  return row[letter] !== undefined ? row[letter] : '';
+}
+
+function toNum(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  const n = parseFloat(String(v).replace(',','.').replace(/[^\d.-]/g,''));
+  return isNaN(n) ? 0 : n;
+}
+
+function parseDate(v) {
+  if (!v) return null;
+  // Try DD/MM/YYYY
+  const m1 = String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m1) return new Date(+m1[3], +m1[2]-1, +m1[1]);
+  // Try YYYY-MM-DD
+  const m2 = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m2) return new Date(+m2[1], +m2[2]-1, +m2[3]);
+  // Try serial (Google Sheets numeric date)
+  const n = parseFloat(v);
+  if (!isNaN(n) && n > 10000) {
+    const d = new Date(Date.UTC(1899,11,30) + n * 86400000);
+    return d;
+  }
+  return null;
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  return d.toLocaleDateString('pt-BR');
+}
+
+function fmtCurrency(v) {
+  return 'R$ ' + toNum(v).toLocaleString('pt-BR', {minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function daysBetween(a, b) {
+  return Math.round((b - a) / 86400000);
+}
+
+function setLoader(msg) {
+  document.getElementById('loader-status').textContent = msg;
+}
+
+/* ─────────────────────────────────────────────
+   COLUMN MAPPING (letters to Base row keys)
+   Google Sheets exports headers from row 1
+   We map by position index
+───────────────────────────────────────────── */
+// Column letters A=0, B=1, ... Z=25, AA=26, AB=27, ... AW=48
+const COL = {
+  A:0, B:1, C:2, D:3, E:4, F:5, G:6, H:7, I:8, J:9,
+  K:10, L:11, M:12, N:13, O:14, P:15, Q:16, R:17, S:18,
+  T:19, U:20, V:21, W:22, X:23, Y:24, Z:25,
+  AA:26, AB:27, AC:28, AD:29, AE:30, AF:31, AG:32, AH:33,
+  AI:34, AJ:35, AK:36, AL:37, AM:38, AN:39, AO:40, AP:41,
+  AQ:42, AR:43, AS:44, AT:45, AU:46, AV:47, AW:48
+};
+
+function colIdx(row, key) {
+  // row here is an array
+  return row[COL[key]] !== undefined ? row[COL[key]] : '';
+}
+
+/* ─────────────────────────────────────────────
+   MAIN LOAD
+───────────────────────────────────────────── */
+async function loadData() {
+  document.getElementById('loader').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('error-panel').style.display = 'none';
+
+  try {
+    setLoader('Carregando aba BASE...');
+    const baseData = await fetchCSV(GID_BASE);
+    setLoader('Carregando aba ALTERACAO...');
+    const altData = await fetchCSV(GID_ALTERACAO);
+    setLoader('Processando lógica de negócio...');
+
+    // Convert rows to arrays for positional access
+    const baseRows = baseData.rows.map(r => Object.values(r));
+    const altRows = altData.rows.map(r => Object.values(r));
+
+    processAndRender(baseRows, altRows);
+
+    document.getElementById('last-update').textContent = 'Atualizado: ' + new Date().toLocaleTimeString('pt-BR');
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+
+  } catch(e) {
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('error-panel').style.display = 'flex';
+    document.getElementById('error-msg').textContent = e.message + '\n\nDica: A planilha precisa estar com acesso público de leitura.';
+    console.error(e);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   PROCESS & RENDER
+───────────────────────────────────────────── */
+function processAndRender(baseRows, altRows) {
+
+  /* ── 1. Indexar Alterações por Item Pai ── */
+  // ALT: A=ItemPai, B=Desc, C=QtdAtual, D=QtdAnterior, E=Alteracao,
+  //      F=AnoMes, G=StatusMod, H=Grupo, I=DataMod, J=PrecoPai, K=ValorReais, L=ValorAbsoluto
+  const altByPai = {};
+  let totalVolatilidade = 0;
+  const altGrupos = {};
+  const altFinanceiro = []; // {item, desc, valor}
+
+  altRows.forEach(r => {
+    const pai = String(r[0]||'').trim();
+    const dataModStr = r[8];
+    const dataMod = parseDate(dataModStr);
+    const valorAbs = toNum(r[11]);
+    const grupo = String(r[7]||'').trim();
+
+    if (!pai) return;
+    if (!altByPai[pai]) altByPai[pai] = [];
+    altByPai[pai].push({
+      desc: r[1], qtdAtual: toNum(r[2]), qtdAnterior: toNum(r[3]),
+      alteracao: toNum(r[4]), anoMes: r[5], statusMod: r[6],
+      grupo: grupo, dataMod: dataMod, precoPai: toNum(r[9]),
+      valorReais: toNum(r[10]), valorAbsoluto: valorAbs
+    });
+
+    totalVolatilidade += valorAbs;
+
+    if (grupo) {
+      altGrupos[grupo] = (altGrupos[grupo]||0) + valorAbs;
+    }
+    if (pai && valorAbs > 0) {
+      altFinanceiro.push({item: pai, desc: String(r[1]||''), valor: valorAbs});
+    }
+  });
+
+  /* ── 2. Processar BASE ── */
+  // Coletar lead times de itens críticos
+  const allLeadTimes = [];
+  let totalItens = 0;
+  let itensOK = 0;
+  const statusALCount = {};
+  const statusALMes1Count = {};
+  const criticalItems = [];
+  const mes1Items = [];
+  let maxLeadTime = 0;
+  let maxLeadTimeItem = '';
+
+  // Correlação: alterado vs prazo
+  let altForaPrazo = 0, altDentroPrazo = 0, semAlt = 0, naoCritico = 0;
+
+  // ── Novas variáveis Mês0/Mês1 ──
+  let mes0Falta=0, mes0Risco=0, mes0OK=0;
+  let mes1Falta=0, mes1Risco=0, mes1OK=0;
+  const statusMes0Count={}, statusMes1Count={};
+  const afAjRows = [];
+  const gapRows = [];
+
+baseRows.forEach(r => {
+    if (r.length < 36) return;
+    
+    const itemPai = String(colIdx(r,'A')||'').trim();
+    const descricao = String(colIdx(r,'C')||'').trim();
+    
+    // --- CORREÇÃO DO LEAD TIME ---
+    let rawLT = toNum(colIdx(r,'AA'));
+    // Se o número for > 365, o Sheets provavelmente enviou uma DATA ou CÓDIGO por erro.
+    // Travamos em 0 (ou um valor padrão) para não poluir o Dashboard.
+    const leadTime = rawLT > 365 ? 0 : rawLT; 
+    // -----------------------------
+
+    const statusAJ = String(colIdx(r,'AJ')||'').trim();
+    const statusAL = String(colIdx(r,'AL')||'').trim();
+    const statusAWMes1 = String(colIdx(r,'AW')||'').trim();
+    const saldoMes0 = toNum(colIdx(r,'AD'));
+    const grupoBase = String(colIdx(r,'N')||'').trim();
+    const planoMes0 = toNum(colIdx(r,'AB'));
+    const planoMes1 = toNum(colIdx(r,'AO'));
+    const saldoMes1 = toNum(colIdx(r,'AQ'));
+    const statusMatMes1 = String(colIdx(r,'AS')||'').trim();
+
+    if (!itemPai) return;
+    totalItens++;
+
+    // Nível de serviço
+    const ajNorm = statusAJ.toLowerCase();
+    if (!ajNorm.includes('falta') && !ajNorm.includes('risco') && !ajNorm.includes('critico')) {
+      itensOK++;
+    }
+
+    // Status AL
+    if (statusAL) {
+      statusALCount[statusAL] = (statusALCount[statusAL]||0) + 1;
+    }
+
+    // Lead time críticos
+    if (leadTime > 0) {
+      allLeadTimes.push(leadTime);
+      if (leadTime > maxLeadTime) {
+        maxLeadTime = leadTime;
+        maxLeadTimeItem = itemPai;
+      }
+    }
+
+    // Status AW Mês1
+    if (statusAWMes1) {
+      statusALMes1Count[statusAWMes1] = (statusALMes1Count[statusAWMes1]||0) + 1;
+    }
+
+    // Verificar se tem alteração
+    const alts = altByPai[itemPai] || [];
+    let altRecente = null;
+    let altForaPrazoItem = false;
+    let diasDesdeAlt = null;
+    let diasPrazo = null;
+
+    if (alts.length > 0) {
+      // Pegar alteração mais recente
+      const sorted = alts.filter(a => a.dataMod).sort((a,b) => b.dataMod - a.dataMod);
+      if (sorted.length > 0) {
+        altRecente = sorted[0];
+        diasDesdeAlt = daysBetween(altRecente.dataMod, TODAY);
+        diasPrazo = leadTime; // lead time em dias úteis (usamos corridos por ora)
+        // Se o tempo desde a alteração é MENOR que o prazo de entrega, compras não consegue resolver
+        if (diasDesdeAlt < leadTime) {
+          altForaPrazoItem = true;
         }
-        .mono { font-family: 'DM Mono', monospace; }
-        .card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 1rem;
-        }
-        .table-container {
-            overflow-x: auto;
-        }
-        table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; padding: 12px; background: rgba(51, 65, 85, 0.5); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
-        td { padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.9rem; }
-        .status-badge { padding: 4px 8px; border-radius: 4px; font-weight: 600; font-size: 0.75rem; }
-        .status-critical { background: #ef4444; color: white; }
-        .status-warning { background: #f59e0b; color: white; }
-        .status-ok { background: #10b981; color: white; }
-        .btn-primary { background: #3b82f6; color: white; padding: 8px 16px; border-radius: 0.5rem; font-weight: 600; transition: 0.3s; }
-        .btn-primary:hover { background: #2563eb; }
-    </style>
-</head>
-<body class="p-6">
-    <header class="mb-8 flex justify-between items-center">
-        <div>
-            <h1 class="text-3xl font-extrabold tracking-tighter">S&OP <span class="text-blue-500">CONTROL TOWER</span></h1>
-            <p class="text-slate-400 mono text-sm">Dashboard de Previsibilidade e Conversão de Alternativos</p>
-        </div>
-        <div class="flex gap-4">
-            <button class="btn-primary" onclick="window.location.reload()">Sincronizar Planilha</button>
-        </div>
-    </header>
+      }
+    }
 
-    <!-- KPIs -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div class="card p-6">
-            <h3 class="text-slate-400 text-sm mb-2">Itens em Falta (Mês 0)</h3>
-            <p class="text-4xl font-bold">42</p>
-            <span class="text-red-400 text-xs font-semibold">12 Sem Tempo Hábil</span>
-        </div>
-        <div class="card p-6">
-            <h3 class="text-slate-400 text-sm mb-2">Alternativos Pendentes</h3>
-            <p class="text-4xl font-bold">18</p>
-            <span class="text-amber-400 text-xs font-semibold">Aguardando Fábrica</span>
-        </div>
-        <div class="card p-6">
-            <h3 class="text-slate-400 text-sm mb-2">Volatilidade do Plano</h3>
-            <p class="text-4xl font-bold">R$ 124k</p>
-            <span class="text-blue-400 text-xs font-semibold">Alterações Últimas 48h</span>
-        </div>
-        <div class="card p-6">
-            <h3 class="text-slate-400 text-sm mb-2">Aderência ao Lead Time</h3>
-            <p class="text-4xl font-bold">68%</p>
-            <span class="text-emerald-400 text-xs font-semibold">Meta: 85%</span>
-        </div>
-    </div>
+    // Tabela crítica
+    const isFalta = ajNorm.includes('falta') || ajNorm.includes('critico');
+    if (isFalta) {
+      criticalItems.push({
+        itemPai, descricao, grupoBase,
+        saldoMes0, leadTime, statusAJ, statusAL,
+        altRecente, altForaPrazoItem, diasDesdeAlt, diasPrazo
+      });
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-        <!-- Gráfico Causa Raiz -->
-        <div class="card p-6">
-            <h2 class="text-xl font-bold mb-4">Causa Raiz de Ruptura (Gargalos)</h2>
-            <canvas id="chartGargalo" height="200"></canvas>
-        </div>
-        <!-- Gráfico Volatilidade -->
-        <div class="card p-6">
-            <h2 class="text-xl font-bold mb-4">Impacto de Alterações vs. Lead Time</h2>
-            <canvas id="chartLeadTime" height="200"></canvas>
-        </div>
-    </div>
+      // Correlação
+      if (altRecente) {
+        if (altForaPrazoItem) altForaPrazo++;
+        else altDentroPrazo++;
+      } else semAlt++;
+    } else if (ajNorm !== '') {
+      naoCritico++;
+    }
 
-    <!-- Tabela de Alternativos - Plano de Ação -->
-    <div class="card p-6 mb-8">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold">Plano de Ação: Conversão de Alternativos para Principal</h2>
-            <div class="mono text-xs bg-blue-900/30 text-blue-400 p-2 rounded">Objetivo: Liberar estoque parado e reduzir compras críticas</div>
-        </div>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Item Padrão (Base)</th>
-                        <th>Candidato (Alternativo)</th>
-                        <th>Estoque Alternativo</th>
-                        <th>Status Compras</th>
-                        <th>Parecer Fábrica</th>
-                        <th>Prazo Retorno</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="mono">PA-10293 <br><span class="text-xs text-slate-500">Parafuso Inox 4mm</span></td>
-                        <td class="mono font-bold text-blue-400">AL-99821 <br><span class="text-xs text-slate-500">Parafuso Galvanizado (Subst.)</span></td>
-                        <td>5.400 UN</td>
-                        <td><span class="status-badge status-critical">Falta Principal</span></td>
-                        <td><span class="status-badge status-warning">⏳ Em Análise</span></td>
-                        <td class="text-red-400 font-bold">15/05/2026</td>
-                    </tr>
-                    <tr>
-                        <td class="mono">CX-550 <br><span class="text-xs text-slate-500">Caixa Papelão K2</span></td>
-                        <td class="mono font-bold text-blue-400">CX-551 <br><span class="text-xs text-slate-500">Caixa Papelão K3 (Reforçada)</span></td>
-                        <td>1.200 UN</td>
-                        <td><span class="status-badge status-warning">Saldo Crítico</span></td>
-                        <td><span class="status-badge status-ok">✅ Aprovado</span></td>
-                        <td>Concluído</td>
-                    </tr>
-                    <tr>
-                        <td class="mono">CO-101 <br><span class="text-xs text-slate-500">Conector Plástico 2V</span></td>
-                        <td class="mono font-bold text-blue-400">CO-105 <br><span class="text-xs text-slate-500">Conector Nylon 2V</span></td>
-                        <td>850 UN</td>
-                        <td><span class="status-badge status-critical">Falta Principal</span></td>
-                        <td><span class="status-badge status-critical">❌ Reprovado</span></td>
-                        <td class="text-slate-500">10/05/2026</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+    // Mês+1: itens que nascem em falta
+    const s1Norm = statusMatMes1.toLowerCase();
+    const sAWNorm = statusAWMes1.toLowerCase();
+    if (s1Norm.includes('falta') || sAWNorm.includes('falta') || sAWNorm.includes('risco') || sAWNorm.includes('critico')) {
+      mes1Items.push({
+        itemPai, descricao, planoMes1, saldoMes1,
+        statusMatMes1, statusAWMes1
+      });
+    }
 
-    <!-- Seção de Defesa de Compras -->
-    <div class="card p-6 border-l-4 border-red-500">
-        <h2 class="text-xl font-bold mb-4 text-red-400">Alertas de Inviabilidade (Defesa de Compras)</h2>
-        <div class="grid grid-cols-1 gap-4">
-            <div class="p-4 bg-red-900/20 rounded-lg flex justify-between items-center">
-                <div>
-                    <span class="mono text-xs font-bold text-red-400">[ALTERAÇÃO DE ÚLTIMA HORA]</span>
-                    <p class="mt-1">Item <strong>PA-2022</strong> teve aumento de 500% no plano ontem. Lead Time: 25 dias.</p>
-                </div>
-                <div class="text-right">
-                    <p class="text-xs text-slate-400">Data de Produção: 20/05</p>
-                    <p class="text-sm font-bold text-red-500">Impossível Comprar</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    // ── Contagem Mês0 por status AJ ──
+    const ajN = statusAJ.toLowerCase();
+    if (ajN.includes('falta') || ajN.includes('critico')) mes0Falta++;
+    else if (ajN.includes('risco') || ajN.includes('parcial') || ajN.includes('aten')) mes0Risco++;
+    else if (ajN.includes('ok') || ajN.includes('disp') || ajN.includes('atend')) mes0OK++;
+    if (statusAJ) statusMes0Count[statusAJ] = (statusMes0Count[statusAJ]||0)+1;
 
-    <script>
-        // Config Charts
-        const ctxGargalo = document.getElementById('chartGargalo').getContext('2d');
-        new Chart(ctxGargalo, {
-            type: 'doughnut',
-            data: {
-                labels: ['Mudança de Plano (Sem Prazo)', 'Atraso Fornecedor', 'Estoque Incorreto', 'Outros'],
-                datasets: [{
-                    data: [55, 25, 10, 10],
-                    backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#475569'],
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'DM Mono' } } } }
-            }
+    // ── Contagem Mês1 por status AW ──
+    const awN = statusAWMes1.toLowerCase();
+    if (awN.includes('falta') || awN.includes('critico')) mes1Falta++;
+    else if (awN.includes('risco') || awN.includes('parcial') || awN.includes('aten')) mes1Risco++;
+    else if (awN.includes('ok') || awN.includes('disp') || awN.includes('atend')) mes1OK++;
+    if (statusAWMes1) statusMes1Count[statusAWMes1] = (statusMes1Count[statusAWMes1]||0)+1;
+
+    // ── AF × AJ por item ──
+    const abastecimento = String(colIdx(r,'AF')||'').trim();
+    const entregaFinalStr = String(colIdx(r,'AM')||'').trim();
+    afAjRows.push({
+      itemPai, descricao, abastecimento, statusAJ, saldoMes0, leadTime
+    });
+
+    // ── Gap Alteração × Entrega (AM) ──
+    const entregaFinalDate = parseDate(entregaFinalStr);
+    const alts2 = altByPai[itemPai]||[];
+    if (entregaFinalDate && alts2.length>0) {
+      const sorted2 = alts2.filter(a=>a.dataMod).sort((a,b)=>b.dataMod-a.dataMod);
+      if (sorted2.length>0) {
+        const altD = sorted2[0].dataMod;
+        const gapDias = daysBetween(altD, entregaFinalDate);
+        gapRows.push({
+          itemPai, descricao,
+          dataAlt: altD,
+          dataEntrega: entregaFinalDate,
+          gapDias,
+          leadTime
         });
+      }
+    }
+  });
 
-        const ctxLeadTime = document.getElementById('chartLeadTime').getContext('2d');
-        new Chart(ctxLeadTime, {
-            type: 'bar',
-            data: {
-                labels: ['Item A', 'Item B', 'Item C', 'Item D', 'Item E'],
-                datasets: [
-                    { label: 'Tempo Dado pelo Plano (Dias)', data: [2, 5, 1, 15, 3], backgroundColor: '#ef4444' },
-                    { label: 'Lead Time Real (Dias)', data: [15, 20, 10, 15, 12], backgroundColor: '#3b82f6' }
-                ]
-            },
-            options: {
-                scales: {
-                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
-                    x: { ticks: { color: '#94a3b8' } }
-                },
-                plugins: { legend: { labels: { color: '#94a3b8' } } }
-            }
-        });
-    </script>
+  // Calcular Freeze Period sugerido
+  // Regra: o plano deve ser congelado (maxLeadTime) dias antes do início do mês de produção
+  const freezeDias = maxLeadTime > 0 ? maxLeadTime : 30;
+  const freezeDate = new Date(TODAY);
+  // Sugerir para o próximo mês
+  const proxMesInicio = new Date(TODAY.getFullYear(), TODAY.getMonth()+1, 1);
+  const freezeSugerido = new Date(proxMesInicio);
+  freezeSugerido.setDate(freezeSugerido.getDate() - freezeDias);
+
+  // Top 10 financeiro por item
+  const topFinMap = {};
+  altFinanceiro.forEach(a => {
+    topFinMap[a.item] = (topFinMap[a.item]||0) + a.valor;
+  });
+  const top10 = Object.entries(topFinMap)
+    .sort((a,b) => b[1]-a[1]).slice(0,10);
+
+  /* ── 3. Renderizar KPIs ── */
+  const nivelServico = totalItens > 0 ? (itensOK/totalItens*100) : 0;
+  const riscoInevitavel = altForaPrazo;
+
+  document.getElementById('kpi-nivel-servico').textContent = nivelServico.toFixed(1)+'%';
+  document.getElementById('kpi-nivel-servico').style.color =
+    nivelServico >= 90 ? 'var(--accent-green)' :
+    nivelServico >= 70 ? 'var(--accent-amber)' : '#ef4444';
+  document.getElementById('kpi-ns-detail').textContent = `${itensOK} OK de ${totalItens} itens Pai`;
+  document.getElementById('kpi-ns-bar').style.width = nivelServico+'%';
+  document.getElementById('kpi-ns-bar').style.background =
+    nivelServico >= 90 ? 'var(--accent-green)' :
+    nivelServico >= 70 ? 'var(--accent-amber)' : '#ef4444';
+
+  document.getElementById('kpi-risco').textContent = riscoInevitavel;
+  document.getElementById('kpi-risco-detail').textContent = `${riscoInevitavel} rupt. causadas por alterações tardias`;
+
+  document.getElementById('kpi-volatilidade').textContent = 'R$ '+totalVolatilidade.toLocaleString('pt-BR',{maximumFractionDigits:0});
+  document.getElementById('kpi-vol-detail').textContent = `${altRows.length} alterações registradas`;
+  const volPct = Math.min(100, totalVolatilidade / 100000 * 100);
+  document.getElementById('kpi-vol-bar').style.width = volPct+'%';
+
+  document.getElementById('kpi-freeze').textContent = freezeDias+' dias';
+  document.getElementById('kpi-freeze-detail').textContent = `Freeze: ${fmtDate(freezeSugerido)} → Próx. mês`;
+  document.getElementById('kpi-freeze-reason').textContent = `Maior Lead Time: ${maxLeadTime}d (item ${maxLeadTimeItem||'—'})`;
+
+  document.getElementById('freeze-badge').textContent = `FREEZE: ${fmtDate(freezeSugerido)}`;
+
+  /* ── 4. Defense Banner ── */
+  const totalCriticos = criticalItems.length;
+  const pctInevitavel = totalCriticos > 0 ? (altForaPrazo/totalCriticos*100).toFixed(0) : 0;
+  document.getElementById('banner-title').textContent =
+    `Defesa de Compras: ${pctInevitavel}% das rupturas são causadas por alterações fora do prazo hábil`;
+  document.getElementById('banner-desc').textContent =
+    `De ${totalCriticos} itens em falta: ${altForaPrazo} inevitáveis (alt. tardia) | ${altDentroPrazo} com alt. dentro do prazo | ${semAlt} sem alteração registrada`;
+  document.getElementById('banner-metrics').innerHTML = `
+    <div style="text-align:center;">
+      <div style="font-family:var(--syne);font-size:20px;font-weight:800;color:#ef4444">${altForaPrazo}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--text-secondary)">INEVITÁVEIS</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--syne);font-size:20px;font-weight:800;color:var(--accent-amber)">${altDentroPrazo}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--text-secondary)">ALT. DENTRO PRAZO</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--syne);font-size:20px;font-weight:800;color:var(--accent-blue)">${semAlt}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--text-secondary)">SEM ALTERAÇÃO</div>
+    </div>
+  `;
+
+  /* ── 5. Charts ── */
+  destroyCharts();
+
+  // ── RENDER: Análise Mês0 ──
+  const mes0Total = mes0Falta + mes0Risco + mes0OK + (totalItens - mes0Falta - mes0Risco - mes0OK);
+  const ns0 = totalItens > 0 ? ((totalItens - mes0Falta) / totalItens * 100) : 0;
+  document.getElementById('mes0-ns').textContent = ns0.toFixed(1)+'%';
+  document.getElementById('mes0-ns').style.color = ns0>=90?'var(--accent-green)':ns0>=70?'var(--accent-amber)':'#ef4444';
+  document.getElementById('mes0-ns-det').textContent = `${totalItens - mes0Falta} de ${totalItens} itens`;
+  document.getElementById('mes0-falta').textContent = mes0Falta;
+  document.getElementById('mes0-falta-det').textContent = 'itens em falta';
+  document.getElementById('mes0-risco').textContent = mes0Risco;
+  document.getElementById('mes0-ok').textContent = mes0OK;
+  document.getElementById('mes0-badge').textContent = mes0Falta===0?'✅ Sem faltas':'⚠️ '+mes0Falta+' faltas';
+  document.getElementById('mes0-badge').className = 'badge '+(mes0Falta===0?'badge-green':'badge-red');
+
+  // Gráfico Mês0
+  const m0Labels = Object.keys(statusMes0Count);
+  const m0Values = Object.values(statusMes0Count);
+  const m0Colors = m0Labels.map(l=>{
+    const ln=l.toLowerCase();
+    if(ln.includes('ok')||ln.includes('disp')||ln.includes('atend')) return 'rgba(16,185,129,0.8)';
+    if(ln.includes('falta')||ln.includes('crít')) return 'rgba(239,68,68,0.8)';
+    if(ln.includes('risco')||ln.includes('parcial')) return 'rgba(245,158,11,0.8)';
+    if(ln.includes('pedido')||ln.includes('aguard')) return 'rgba(59,130,246,0.8)';
+    return 'rgba(100,116,139,0.8)';
+  });
+  charts['mes0Status'] = new Chart(document.getElementById('chartMes0Status'),{
+    type:'doughnut',
+    data:{labels:m0Labels,datasets:[{data:m0Values,backgroundColor:m0Colors,borderColor:'#080c14',borderWidth:3}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{display:true,position:'right',labels:{color:'#64748b',font:{family:'DM Mono',size:9},boxWidth:10}},
+      tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}}}
+  });
+
+  // ── RENDER: Análise Mês1 ──
+  const totalMes1 = mes1Falta + mes1Risco + mes1OK + (totalItens - mes1Falta - mes1Risco - mes1OK);
+  const ns1 = totalItens > 0 ? ((totalItens - mes1Falta) / totalItens * 100) : 0;
+  document.getElementById('mes1-ns').textContent = ns1.toFixed(1)+'%';
+  document.getElementById('mes1-ns').style.color = ns1>=90?'var(--accent-green)':ns1>=70?'var(--accent-amber)':'#ef4444';
+  document.getElementById('mes1-ns-det').textContent = `${totalItens - mes1Falta} de ${totalItens} itens`;
+  document.getElementById('mes1-falta-v2').textContent = mes1Falta;
+  document.getElementById('mes1-falta-det').textContent = 'itens sem cobertura projetada';
+  document.getElementById('mes1-risco').textContent = mes1Risco;
+  document.getElementById('mes1-ok').textContent = mes1OK;
+  document.getElementById('mes1-badge-v2').textContent = mes1Falta===0?'✅ Projeção OK':'🔴 '+mes1Falta+' em falta';
+  document.getElementById('mes1-badge-v2').className = 'badge '+(mes1Falta===0?'badge-green':'badge-red');
+
+  // Gráfico Mês1
+  const m1Labels = Object.keys(statusMes1Count);
+  const m1Values = Object.values(statusMes1Count);
+  const m1Colors = m1Labels.map(l=>{
+    const ln=l.toLowerCase();
+    if(ln.includes('ok')||ln.includes('disp')||ln.includes('atend')) return 'rgba(16,185,129,0.8)';
+    if(ln.includes('falta')||ln.includes('crít')) return 'rgba(239,68,68,0.8)';
+    if(ln.includes('risco')||ln.includes('parcial')) return 'rgba(245,158,11,0.8)';
+    if(ln.includes('pedido')||ln.includes('aguard')) return 'rgba(59,130,246,0.8)';
+    return 'rgba(139,92,246,0.8)';
+  });
+  charts['mes1Status'] = new Chart(document.getElementById('chartMes1Status'),{
+    type:'doughnut',
+    data:{labels:m1Labels,datasets:[{data:m1Values,backgroundColor:m1Colors,borderColor:'#080c14',borderWidth:3}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{display:true,position:'right',labels:{color:'#64748b',font:{family:'DM Mono',size:9},boxWidth:10}},
+      tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}}}
+  });
+
+  // ── RENDER: AF × AJ por item ──
+  allAfAjRows = afAjRows.filter(r=>r.itemPai);
+  document.getElementById('af-aj-count').textContent = allAfAjRows.length+' itens';
+  const ajOK = allAfAjRows.filter(r=>{const n=r.statusAJ.toLowerCase();return n.includes('ok')||n.includes('disp')||n.includes('atend');}).length;
+  const ajFalta = allAfAjRows.filter(r=>{const n=r.statusAJ.toLowerCase();return n.includes('falta')||n.includes('crít');}).length;
+  const ajRisco = allAfAjRows.filter(r=>{const n=r.statusAJ.toLowerCase();return n.includes('risco')||n.includes('parcial');}).length;
+  document.getElementById('af-aj-ok-count').textContent = '✅ OK/Disponível: '+ajOK;
+  document.getElementById('af-aj-falta-count').textContent = '🔴 Falta: '+ajFalta;
+  document.getElementById('af-aj-risco-count').textContent = '⚠️ Risco: '+ajRisco;
+  document.getElementById('af-aj-outros-count').textContent = '⬜ Outros: '+(allAfAjRows.length-ajOK-ajFalta-ajRisco);
+  renderAfAjTable();
+
+  // ── RENDER: Gap Alteração × Entrega ──
+  const gapSorted = gapRows.filter(g=>g.gapDias!==null).sort((a,b)=>a.gapDias-b.gapDias);
+  const gapCritico = gapSorted.filter(g=>g.gapDias < (g.leadTime||30)).length;
+  const gapOK = gapSorted.filter(g=>g.gapDias >= (g.leadTime||30)).length;
+  const gapMedio = gapSorted.length>0 ? (gapSorted.reduce((s,g)=>s+g.gapDias,0)/gapSorted.length).toFixed(0) : '—';
+  const gapMin = gapSorted.length>0 ? gapSorted[0].gapDias : '—';
+
+  document.getElementById('gap-kpis').innerHTML = `
+    <div style="text-align:center;padding:8px 14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px;">
+      <div style="font-family:var(--syne);font-size:22px;font-weight:800;color:#ef4444;">${gapCritico}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:#fca5a5;">CRÍTICOS (gap < LT)</div>
+    </div>
+    <div style="text-align:center;padding:8px 14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:8px;">
+      <div style="font-family:var(--syne);font-size:22px;font-weight:800;color:var(--accent-green);">${gapOK}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:#6ee7b7;">COM MARGEM</div>
+    </div>
+    <div style="text-align:center;padding:8px 14px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:8px;">
+      <div style="font-family:var(--syne);font-size:22px;font-weight:800;color:var(--accent-cyan);">${gapMedio}d</div>
+      <div style="font-family:var(--mono);font-size:9px;color:#67e8f9;">GAP MÉDIO</div>
+    </div>
+    <div style="text-align:center;padding:8px 14px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px;">
+      <div style="font-family:var(--syne);font-size:22px;font-weight:800;color:var(--accent-amber);">${gapMin}d</div>
+      <div style="font-family:var(--mono);font-size:9px;color:#fcd34d;">MENOR GAP</div>
+    </div>
+  `;
+
+  // Histograma de gap
+  const gapBuckets = [
+    {label:'< 0 (entrega passou)', min:-9999, max:-1, color:'rgba(239,68,68,0.8)'},
+    {label:'0–7 dias', min:0, max:7, color:'rgba(239,68,68,0.6)'},
+    {label:'8–14 dias', min:8, max:14, color:'rgba(245,158,11,0.7)'},
+    {label:'15–30 dias', min:15, max:30, color:'rgba(245,158,11,0.5)'},
+    {label:'31–60 dias', min:31, max:60, color:'rgba(16,185,129,0.6)'},
+    {label:'> 60 dias', min:61, max:9999, color:'rgba(16,185,129,0.8)'},
+  ];
+  const gapBucketCounts = gapBuckets.map(b => gapSorted.filter(g=>g.gapDias>=b.min&&g.gapDias<=b.max).length);
+  charts['gapAlt'] = new Chart(document.getElementById('chartGapAlt'),{
+    type:'bar',
+    data:{labels:gapBuckets.map(b=>b.label),datasets:[{data:gapBucketCounts,backgroundColor:gapBuckets.map(b=>b.color),borderRadius:4,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} itens`}}},
+      scales:{
+        x:{ticks:{color:'#64748b',font:{family:'DM Mono',size:9}},grid:{color:'#1e2d45'}},
+        y:{ticks:{color:'#64748b',font:{family:'DM Mono',size:9},stepSize:1},grid:{color:'#1e2d45'}}
+      }}
+  });
+
+  // Top 10 itens com menor gap
+  document.getElementById('gap-top-table').innerHTML = gapSorted.slice(0,10).map(g=>{
+    const isCrit = g.gapDias < (g.leadTime||30);
+    return `<div style="display:grid;grid-template-columns:90px 1fr 60px;gap:4px;padding:5px 0;border-bottom:1px solid var(--border);align-items:center;">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--accent-cyan)">${g.itemPai}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${g.descricao}">${g.descricao||'—'}</div>
+      <div style="font-family:var(--syne);font-size:12px;font-weight:700;color:${isCrit?'#ef4444':'var(--accent-green)'}">${g.gapDias}d</div>
+    </div>`;
+  }).join('') || `<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-muted);">Nenhum dado disponível</div>`;
+
+  // Tabela completa de gap
+  document.getElementById('gap-full-table').innerHTML = gapSorted.map(g=>{
+    const isCrit = g.gapDias < (g.leadTime||30);
+    const riskLabel = g.gapDias < 0 ? '🔴 ENTREGA PASSADA' : isCrit ? '🔴 CRÍTICO' : g.gapDias < 30 ? '⚠️ ATENÇÃO' : '✅ OK';
+    const riskCls = g.gapDias < 0 ? '#ef4444' : isCrit ? '#ef4444' : g.gapDias < 30 ? 'var(--accent-amber)' : 'var(--accent-green)';
+    return `<div style="display:grid;grid-template-columns:120px 1fr 110px 110px 90px 120px;gap:0;padding:8px 0;border-bottom:1px solid var(--border);align-items:center;">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--accent-cyan)">${g.itemPai}</div>
+      <div style="font-family:var(--syne);font-size:11px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${g.descricao}">${g.descricao||'—'}</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary)">${fmtDate(g.dataAlt)}</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary)">${fmtDate(g.dataEntrega)}</div>
+      <div style="font-family:var(--syne);font-size:12px;font-weight:700;color:${riskCls}">${g.gapDias}d</div>
+      <div style="font-family:var(--mono);font-size:10px;color:${riskCls}">${riskLabel}</div>
+    </div>`;
+  }).join('') || `<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-muted);">Nenhum item com alteração e entrega registradas simultaneamente.</div>`;
+
+  // Chart: Status Compras AL
+  const alLabels = Object.keys(statusALCount);
+  const alValues = Object.values(statusALCount);
+  const alColors = alLabels.map(l => {
+    const ln = l.toLowerCase();
+    if (ln.includes('ok') || ln.includes('disp')) return 'rgba(16,185,129,0.8)';
+    if (ln.includes('falta') || ln.includes('críti')) return 'rgba(239,68,68,0.8)';
+    if (ln.includes('risco') || ln.includes('parcial')) return 'rgba(245,158,11,0.8)';
+    if (ln.includes('pedido') || ln.includes('aguard')) return 'rgba(59,130,246,0.8)';
+    return 'rgba(100,116,139,0.8)';
+  });
+  charts['statusCompras'] = new Chart(document.getElementById('chartStatusCompras'), {
+    type: 'doughnut',
+    data: { labels: alLabels, datasets: [{ data: alValues, backgroundColor: alColors, borderColor: '#080c14', borderWidth: 3 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: {
+        callbacks: {
+          label: (c) => ` ${c.label}: ${c.raw} (${((c.raw/alValues.reduce((a,b)=>a+b,0))*100).toFixed(1)}%)`
+        }
+      }},
+      cutout: '65%'
+    }
+  });
+  // Legend manual
+  document.getElementById('chart-al-legend').innerHTML = alLabels.slice(0,6).map((l,i) =>
+    `<div style="display:flex;align-items:center;gap:4px;">
+      <div style="width:8px;height:8px;border-radius:2px;background:${alColors[i]};flex-shrink:0"></div>
+      <span style="font-family:var(--mono);font-size:9px;color:var(--text-secondary)">${l} (${alValues[i]})</span>
+    </div>`
+  ).join('');
+
+  // Chart: Grupos
+  const grupoSorted = Object.entries(altGrupos).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  charts['grupos'] = new Chart(document.getElementById('chartGrupos'), {
+    type: 'bar',
+    data: {
+      labels: grupoSorted.map(g=>g[0]||'S/Grupo'),
+      datasets: [{
+        data: grupoSorted.map(g=>g[1]),
+        backgroundColor: 'rgba(245,158,11,0.6)',
+        borderColor: 'rgba(245,158,11,0.9)',
+        borderWidth: 1, borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: {
+        callbacks: { label: c => ' R$ '+c.raw.toLocaleString('pt-BR',{maximumFractionDigits:0}) }
+      }},
+      scales: {
+        x: { ticks: { color: '#64748b', font: { family: 'DM Mono', size: 9 } }, grid: { color: '#1e2d45' } },
+        y: { ticks: { color: '#64748b', font: { family: 'DM Mono', size: 9 },
+            callback: v => 'R$'+v.toLocaleString('pt-BR',{maximumFractionDigits:0}) },
+          grid: { color: '#1e2d45' } }
+      }
+    }
+  });
+
+  // Chart: Top 10 SKUs
+  charts['top10'] = new Chart(document.getElementById('chartTop10'), {
+    type: 'bar',
+    data: {
+      labels: top10.map(t=>t[0]),
+      datasets: [{
+        data: top10.map(t=>t[1]),
+        backgroundColor: top10.map((_,i) => `rgba(139,92,246,${0.9-i*0.07})`),
+        borderColor: 'rgba(139,92,246,0.8)',
+        borderWidth: 1, borderRadius: 4
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: {
+        callbacks: { label: c => ' R$ '+c.raw.toLocaleString('pt-BR',{maximumFractionDigits:0}) }
+      }},
+      scales: {
+        y: { ticks: { color: '#64748b', font: { family: 'DM Mono', size: 9 } }, grid: { color: '#1e2d45' } },
+        x: { ticks: { color: '#64748b', font: { family: 'DM Mono', size: 9 },
+            callback: v => 'R$'+v.toLocaleString('pt-BR',{maximumFractionDigits:0}) },
+          grid: { color: '#1e2d45' } }
+      }
+    }
+  });
+
+  // Chart: Correlação
+  const corrData = [altForaPrazo, altDentroPrazo, semAlt];
+  const corrLabels = ['Inevitável (alt. fora do prazo)', 'Compras pode agir (alt. dentro prazo)', 'Sem alteração registrada'];
+  const corrColors = ['rgba(239,68,68,0.8)', 'rgba(245,158,11,0.8)', 'rgba(59,130,246,0.8)'];
+  charts['correlacao'] = new Chart(document.getElementById('chartCorrelacao'), {
+    type: 'pie',
+    data: { labels: corrLabels, datasets: [{ data: corrData, backgroundColor: corrColors, borderColor: '#080c14', borderWidth: 3 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: {
+        callbacks: { label: c => ` ${c.label}: ${c.raw}` }
+      }}
+    }
+  });
+  document.getElementById('correlacao-legend').innerHTML = corrLabels.map((l,i) =>
+    `<div style="display:flex;align-items:center;gap:6px;">
+      <div style="width:10px;height:10px;border-radius:2px;background:${corrColors[i]};flex-shrink:0"></div>
+      <span style="font-family:var(--mono);font-size:9px;color:var(--text-secondary)">${l}: <strong style="color:var(--text-primary)">${corrData[i]}</strong></span>
+    </div>`
+  ).join('');
+
+  /* ── 6. Critical Table ── */
+  allCriticalRows = criticalItems;
+  renderCriticalTable('all');
+
+  /* ── 7. Mês+1 Table ── */
+  document.getElementById('mes1-count').textContent = mes1Items.length + ' itens';
+  if (mes1Items.length > 0) {
+    document.getElementById('mes1-alert').style.display = 'block';
+    document.getElementById('mes1-content').textContent =
+      `${mes1Items.length} item(ns) identificado(s) com falta projetada para Mês+1. ` +
+      `Ação imediata necessária para evitar rupturas no próximo ciclo.`;
+  }
+  const mes1TableEl = document.getElementById('mes1-table');
+  if (mes1Items.length === 0) {
+    mes1TableEl.innerHTML = `<div style="padding:24px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-muted);">Nenhum item em falta previsto para Mês+1 ✓</div>`;
+  } else {
+    mes1TableEl.innerHTML = mes1Items.map(item => `
+      <div style="display:grid;grid-template-columns:120px 1fr 100px 100px 110px 140px;gap:0;padding:10px 20px;border-bottom:1px solid var(--border);align-items:center;">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--accent-cyan)">${item.itemPai}</div>
+        <div style="font-family:var(--syne);font-size:12px;padding-right:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${item.descricao}">${item.descricao||'—'}</div>
+        <div style="font-family:var(--mono);font-size:11px;">${item.planoMes1||'—'}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:${item.saldoMes1<0?'#ef4444':'var(--text-primary)'}">${item.saldoMes1}</div>
+        <div>${statusBadge(item.statusMatMes1)}</div>
+        <div>${statusBadge(item.statusAWMes1)}</div>
+      </div>
+    `).join('');
+  }
+
+  /* ── 8. Defense Report ── */
+  const mediaLT = allLeadTimes.length > 0 ? (allLeadTimes.reduce((a,b)=>a+b,0)/allLeadTimes.length).toFixed(0) : '—';
+  document.getElementById('defense-report').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+        <span style="color:var(--text-muted)">Total de itens analisados</span>
+        <span style="color:var(--text-primary);font-weight:500">${totalItens}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+        <span style="color:var(--text-muted)">Itens em falta (AJ)</span>
+        <span style="color:#ef4444;font-weight:500">${criticalItems.length}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+        <span style="color:var(--text-muted)">Rupturas inevitáveis (alt. tardia)</span>
+        <span style="color:#ef4444;font-weight:700">${altForaPrazo} (${pctInevitavel}%)</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+        <span style="color:var(--text-muted)">Compras pode resolver</span>
+        <span style="color:var(--accent-amber);font-weight:500">${altDentroPrazo}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+        <span style="color:var(--text-muted)">Sem alteração (causa interna)</span>
+        <span style="color:var(--accent-blue);font-weight:500">${semAlt}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+        <span style="color:var(--text-muted)">Lead Time médio (itens críticos)</span>
+        <span style="color:var(--text-primary);font-weight:500">${mediaLT} dias</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+        <span style="color:var(--text-muted)">Volatilidade total do plano</span>
+        <span style="color:var(--accent-amber);font-weight:500">R$ ${totalVolatilidade.toLocaleString('pt-BR',{maximumFractionDigits:0})}</span>
+      </div>
+      <div style="margin-top:8px;padding:10px;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:6px;">
+        <div style="font-size:10px;color:#6ee7b7;margin-bottom:4px;">CONCLUSÃO DA DEFESA</div>
+        <div style="font-size:11px;color:var(--text-secondary);line-height:1.7;">
+          ${altForaPrazo > 0
+            ? `${pctInevitavel}% das faltas são causadas por alterações de plano feitas <strong style="color:#fca5a5">após o prazo hábil de Compras</strong>. O setor não pode ser responsabilizado por estas rupturas.`
+            : 'Nenhuma ruptura inevitável identificada. O setor de Compras possui capacidade de resposta para os itens em aberto.'}
+        </div>
+      </div>
+    </div>
+  `;
+
+  /* ── 9. Freeze Detail ── */
+  document.getElementById('freeze-detail').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="padding:12px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:8px;">
+        <div style="font-family:var(--mono);font-size:10px;color:#c4b5fd;margin-bottom:6px;letter-spacing:0.1em;">LÓGICA DO FREEZE PERIOD</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);line-height:1.8;">
+          Para produzir no mês <strong style="color:var(--text-primary)">${proxMesInicio.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</strong>,<br>
+          o plano precisa estar congelado até <strong style="color:#a78bfa">${fmtDate(freezeSugerido)}</strong>.<br>
+          (Baseado no maior lead time: <strong style="color:var(--text-primary)">${maxLeadTime} dias</strong>)
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="padding:10px;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.15);border-radius:6px;">
+          <div style="font-family:var(--mono);font-size:9px;color:#fca5a5;margin-bottom:4px;">ZONA DE RISCO</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">Alterações após ${fmtDate(freezeSugerido)} são <strong style="color:#ef4444">irresolvíveis</strong> por Compras</div>
+        </div>
+        <div style="padding:10px;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.15);border-radius:6px;">
+          <div style="font-family:var(--mono);font-size:9px;color:#6ee7b7;margin-bottom:4px;">ZONA SEGURA</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);">Alterações até ${fmtDate(freezeSugerido)} podem ser <strong style="color:var(--accent-green)">absorvidas</strong> por Compras</div>
+        </div>
+      </div>
+      <div style="padding:10px;background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.15);border-radius:6px;">
+        <div style="font-family:var(--mono);font-size:9px;color:#93c5fd;margin-bottom:4px;">RECOMENDAÇÃO</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-secondary);line-height:1.7;">
+          Implantar reunião de S&OP com corte em <strong style="color:#93c5fd">${fmtDate(freezeSugerido)}</strong>. 
+          Após esta data, qualquer alteração deve ser aprovada com análise de risco de ruptura pelo setor de Compras.
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('footer-info').textContent =
+    `Sheet ID: ${SHEET_ID} | ${totalItens} itens | ${altRows.length} alterações | ${new Date().toLocaleString('pt-BR')}`;
+}
+
+/* ─────────────────────────────────────────────
+   STATUS BADGE HELPER
+───────────────────────────────────────────── */
+function statusBadge(s) {
+  if (!s) return '<span class="badge badge-gray">—</span>';
+  const n = s.toLowerCase();
+  let cls = 'badge-gray';
+  if (n.includes('ok') || n.includes('disp')) cls = 'badge-green';
+  else if (n.includes('falta') || n.includes('crít')) cls = 'badge-red';
+  else if (n.includes('risco') || n.includes('parcial') || n.includes('aten')) cls = 'badge-amber';
+  else if (n.includes('pedido') || n.includes('aguard') || n.includes('comprar')) cls = 'badge-blue';
+  return `<span class="badge ${cls}">${s.length > 18 ? s.substring(0,17)+'…' : s}</span>`;
+}
+
+/* ─────────────────────────────────────────────
+   AF × AJ TABLE
+───────────────────────────────────────────── */
+function filterAfAj() {
+  renderAfAjTable();
+}
+
+function renderAfAjTable() {
+  const search = (document.getElementById('search-af-aj')?.value||'').toLowerCase();
+  let rows = allAfAjRows.filter(r => {
+    if (search && !r.itemPai.toLowerCase().includes(search) && !r.descricao.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  rows = rows.sort((a,b) => {
+    // Ordenar: faltas primeiro, depois riscos, depois ok
+    const rank = r => {
+      const n = r.statusAJ.toLowerCase();
+      if (n.includes('falta')||n.includes('crít')) return 0;
+      if (n.includes('risco')||n.includes('parcial')) return 1;
+      return 2;
+    };
+    return rank(a)-rank(b);
+  });
+  document.getElementById('af-aj-count').textContent = rows.length+' itens';
+  const container = document.getElementById('af-aj-table');
+  if (!rows.length) {
+    container.innerHTML = `<div style="padding:32px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-muted);">Nenhum item encontrado.</div>`;
+    return;
+  }
+  container.innerHTML = rows.map(item => {
+    const ajN = item.statusAJ.toLowerCase();
+    const isFalta = ajN.includes('falta')||ajN.includes('crít');
+    const isRisco = ajN.includes('risco')||ajN.includes('parcial');
+    const rowBorder = isFalta ? 'rgba(239,68,68,0.3)' : isRisco ? 'rgba(245,158,11,0.3)' : 'rgba(16,185,129,0.2)';
+
+    // Abastecimento: colorir se vazio ou baixo
+    const afVal = item.abastecimento;
+    const afNum = parseFloat(String(afVal).replace(',','.'));
+    let afColor = 'var(--text-primary)';
+    if (!afVal || afVal === '0' || afVal === '') afColor = '#fca5a5';
+    else if (!isNaN(afNum) && afNum < 50) afColor = 'var(--accent-amber)';
+    else if (!isNaN(afNum) && afNum >= 50) afColor = 'var(--accent-green)';
+
+    return `
+      <div style="display:grid;grid-template-columns:120px 1fr 140px 140px 110px 90px;gap:0;padding:9px 20px;border-bottom:1px solid var(--border);border-left:3px solid ${rowBorder};align-items:center;transition:background 0.15s;" onmouseover="this.style.background='rgba(59,130,246,0.04)'" onmouseout="this.style.background=''">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--accent-cyan)">${item.itemPai}</div>
+        <div style="font-family:var(--syne);font-size:12px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${item.descricao}">${item.descricao||'—'}</div>
+        <div style="font-family:var(--syne);font-size:13px;font-weight:700;color:${afColor}">${afVal||'—'}</div>
+        <div>${statusBadge(item.statusAJ)}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:${item.saldoMes0<0?'#ef4444':'var(--text-primary)'}">${item.saldoMes0}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:${item.leadTime>45?'#ef4444':item.leadTime>20?'#f59e0b':'var(--text-secondary)'}">${item.leadTime||'—'}d</div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ─────────────────────────────────────────────
+   CRITICAL TABLE RENDER
+───────────────────────────────────────────── */
+function filterTable(filter) {
+  currentFilter = filter;
+  // Update chips
+  ['all','unavoidable','altered','ok'].forEach(f => {
+    const el = document.getElementById('filter-'+f);
+    if (el) el.classList.toggle('active', f === filter);
+  });
+  renderCriticalTable(filter);
+}
+
+function renderCriticalTable(filter) {
+  const search = (document.getElementById('search-table')?.value||'').toLowerCase();
+  let rows = allCriticalRows.filter(item => {
+    if (search && !item.itemPai.toLowerCase().includes(search) && !item.descricao.toLowerCase().includes(search)) return false;
+    if (filter === 'unavoidable') return item.altForaPrazoItem;
+    if (filter === 'altered') return item.altRecente && !item.altForaPrazoItem;
+    if (filter === 'ok') return !item.altRecente;
+    return true;
+  });
+
+  document.getElementById('table-count').textContent = rows.length + ' itens';
+
+  const container = document.getElementById('critical-table');
+  if (rows.length === 0) {
+    container.innerHTML = `<div style="padding:32px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-muted);">Nenhum item encontrado com os filtros aplicados.</div>`;
+    return;
+  }
+
+  container.innerHTML = rows.map(item => {
+    const riskClass = item.altForaPrazoItem ? 'critical' : (item.altRecente ? 'warning' : 'ok');
+
+    let verdictHtml = '';
+    let altHtml = '';
+
+    if (item.altForaPrazoItem) {
+      verdictHtml = `<span class="unavoidable-tag">🔴 INEVITÁVEL — Compras não consegue</span>`;
+      altHtml = `<div>
+        <div style="font-family:var(--mono);font-size:10px;color:#fca5a5">Alt. há ${item.diasDesdeAlt}d</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-muted)">LT: ${item.diasPrazo}d | Fora do prazo</div>
+      </div>`;
+    } else if (item.altRecente) {
+      verdictHtml = `<span class="badge badge-amber">⚠️ COMPRAS PODE AGIR</span>`;
+      altHtml = `<div>
+        <div style="font-family:var(--mono);font-size:10px;color:#fcd34d">Alt. há ${item.diasDesdeAlt}d</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-muted)">LT: ${item.diasPrazo}d | Dentro prazo</div>
+      </div>`;
+    } else {
+      verdictHtml = `<span class="badge badge-blue">🔍 VERIFICAR CAUSA</span>`;
+      altHtml = `<span style="font-family:var(--mono);font-size:10px;color:var(--text-muted)">Sem alt. recente</span>`;
+    }
+
+    return `
+      <div class="risk-row ${riskClass}" style="display:grid;grid-template-columns:120px 1fr 120px 90px 90px 110px 130px 160px;gap:0;padding:10px 20px;border-bottom:1px solid var(--border);align-items:center;">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--accent-cyan)">${item.itemPai}</div>
+        <div style="font-family:var(--syne);font-size:12px;padding-right:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${item.descricao}">${item.descricao||'—'}</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text-secondary)">${item.grupoBase||'—'}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:${item.saldoMes0<0?'#ef4444':'var(--text-primary)'}">${item.saldoMes0}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:${item.leadTime>45?'#ef4444':item.leadTime>20?'#f59e0b':'var(--text-secondary)'}">${item.leadTime||'—'}d</div>
+        <div>${statusBadge(item.statusAJ)}</div>
+        <div>${altHtml}</div>
+        <div>${verdictHtml}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ─────────────────────────────────────────────
+   DESTROY CHARTS
+───────────────────────────────────────────── */
+function destroyCharts() {
+  Object.values(charts).forEach(c => { try { c.destroy(); } catch(e){} });
+  charts = {};
+}
+
+/* ─────────────────────────────────────────────
+   CHART.JS GLOBAL DEFAULTS
+───────────────────────────────────────────── */
+Chart.defaults.color = '#64748b';
+Chart.defaults.borderColor = '#1e2d45';
+Chart.defaults.font.family = 'DM Mono';
+Chart.defaults.font.size = 10;
+
+/* ─────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────── */
+loadData();
+</script>
 </body>
 </html>
-dashboard_alternativos.html
-Exibindo dashboard_alternativos.html.
